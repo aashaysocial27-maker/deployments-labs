@@ -1,0 +1,34 @@
+ExampleBank · POL-07 v3 · Card disputes and chargebacks
+
+CARD DISPUTES AND CHARGEBACKS
+Effective 2026-02-01 · Version 3
+
+§1 When to dispute
+Dispute a card payment if the goods
+never arrived, the amount is wrong, or
+you did not make the payment. A
+payment taken twice is a duplicate,
+not a dispute: see POL-12.
+
+§2 Chargeback timeline
+Raise a dispute within 120 days of the
+payment. A chargeback is resolved
+within 45 days.
+
+§3 Temporary credit
+While we investigate, we put a tempor-
+ary credit on your account within 10
+working days.
+
+Page 1 · Confidential
+
+ExampleBank · POL-07 v3 · Card disputes and chargebacks
+
+
+§4 If the merchant wins
+If the merchant shows the payment was
+correct, the temporary credit is taken
+back and we explain why in writing.
+
+
+Page 2 · Confidential

@@ -1,0 +1,36 @@
+ExampleBank · POL-12 v7 · Duplicate card and bill payments
+
+DUPLICATE CARD AND BILL PAYMENTS
+Effective 2026-09-01 · Version 7
+
+§1 Scope
+This policy covers card payments and      §3 Timeline
+bill payments that were taken twice       Duplicate bill payments are reversed
+for the same purchase or bill, for        within 5 working days of your report.
+example two payments to PowerCo for       Duplicate card payments are reversed
+one electricity bill. It does not         within 5 working days once the
+cover payments you disagree with; see     merchant confirms, or within 10
+POL-07 for card disputes.                 working days if the merchant does not
+                                          reply.
+§2 Reporting a duplicate
+Report a duplicate in the app under       §4 Notification
+Payments > Report a problem, or call      You get an SMS as soon as the reversal
+1800 555 0123. Have the date, the         is done, and the money shows on your
+amount and the payee ready. You get a     statement as REVERSAL followed by your
+reference starting with DR, for           DR reference. If SMS alerts are off,
+example DR-4471.                          we send an email instead.
+
+Page 1 · Confidential
+
+ExampleBank · POL-12 v7 · Duplicate card and bill payments
+
+
+
+§5 Fees
+Service                                             Fee
+Reporting a duplicate                               Free
+Reversing a duplicate                               Free
+Paper copy of the reversal letter                   ₹50
+Same-day reversal of a bill payment over ₹50,000    ₹250
+
+Page 2 · Confidential

@@ -1,0 +1,97 @@
+"""Lab 4 · Cloud: infrastructure as code (9), high availability (7), serverless (8)."""
+from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
+
+NAME = "04_cloud"
+
+CELLS = [
+    md(f"""
+# Lab 4 · Cloud
+
+{colab_badge(NAME)}
+
+**Time:** about 60 minutes · **Level:** intermediate · **Runs:** free, no key needed
+
+The image needs somewhere to run: a cluster across three zones in Mumbai, a database, a queue and 180 cloud
+resources in all. Nobody clicks them into existence; they're code, reviewed like code.
+"""),
+    concept_header(4),
+    md("## Setup"),
+    code(SETUP),
+    code('''from deplab import checks, cloud'''),
+    md(f"""
+## Part A · Infrastructure as code {concept_tag(9)}
+
+**Terraform** describes the resources; `plan` shows what will change; `apply` changes it, from CI only. One state
+file for everything is slow to plan and dangerous to apply, so Kiran split it into six stacks.
+"""),
+    code('''display(pd.DataFrame(cloud.STACKS.items(), columns=["stack", "resources"]))
+print(cloud.blast_radius())
+print(cloud.cost_diff())'''),
+    md("""
+Plans run in 8 s instead of 40, and a bad apply can touch at most 41 resources instead of 180. Every plan carries a
+**cost diff**: doubling the GPU pool adds $1,460 a month, and someone has to say yes. **Policy as code** (conftest)
+reads the plan before anyone approves it:
+"""),
+    code('''for name, plan in [("destroys the database", {"delete": ["aws_db_instance.main"]}),
+                   ("GPU pool 2 → 4", {"monthly_delta": 1_460}),
+                   ("opens SSH to the internet", {"create": ["aws_security_group_rule.ssh_0.0.0.0/0"]}),
+                   ("adds a log bucket", {"create": ["aws_s3_bucket.logs"]})]:
+    print(f"{name:28} → {cloud.plan_policy(plan)}")
+print("140 infra PRs:", cloud.POLICY_140)'''),
+    md(f"""
+## Part B · How available is it, end to end? {concept_tag(7)}
+
+Parts that are **all needed** (in series) multiply. Redundant copies, **any one enough** (in parallel), fail only
+together: 1 − (1 − a)ⁿ. Three zones at 99.5 % each are 1 − 0.005³ ≈ 99.99999 %.
+
+**✏️ Exercise 1 · End to end.** Write `end_to_end(parts)`: multiply the parts together; a tuple `(a, n)` means n
+copies of availability a, any one enough. Round to 4 places.
+"""),
+    code('''def end_to_end(parts):
+    out = 1.0
+    for p in parts:
+        out *= 1 - (1 - p[0]) ** p[1] if isinstance(p, tuple) else p
+    return round(out, 4)
+
+end_to_end = checks.check_end_to_end(end_to_end)
+display(pd.DataFrame(cloud.PARTS, columns=["part", "availability (or copies)"]))
+print("end to end:", end_to_end([(0.995, 3), 0.9995, 0.999, 0.9999]))''',
+         '''def end_to_end(parts):
+    raise NotImplementedError   # ✏️ multiply; a tuple (a, n) → 1 − (1 − a) ** n; round to 4
+
+end_to_end = checks.check_end_to_end(end_to_end)
+display(pd.DataFrame(cloud.PARTS, columns=["part", "availability (or copies)"]))
+print("end to end:", end_to_end([(0.995, 3), 0.9995, 0.999, 0.9999]))'''),
+    code('''print("without a fallback:", cloud.availability())
+print("with a human-handover fallback:", cloud.availability(fallback=True))'''),
+    md("""
+**99.84 %**: about 69 minutes down a month, 43 of them from the LLM API, 22 from Postgres. The zones are no longer
+the problem; the single external dependency is. A fallback that hands customers to a human queue when the LLM is down
+lifts it to **99.90 %**. Game days (planned failure drills) check that the fallback actually works.
+
+## Part C · Functions for spiky events """ + concept_tag(8) + """
+
+Dispute events (PowerCo's refund confirmations) arrive in bursts and go through a queue to a function. How many run at
+once? **Little's law**: in flight = arrival rate × time each takes.
+"""),
+    code('''for rate, secs in [(12, 1.5), (60, 1.5), (60, 3.0), (20, 2.5)]:
+    print(f"{rate:3} events/s × {secs} s = {cloud.concurrency(rate, secs)} running at once")
+print(cloud.serverless_cost())'''),
+    md("""
+12 a second at 1.5 s is 18 concurrent; a surge of 60 is 90; if the LLM slows to 3 s, it doubles to 180. Reserved
+concurrency and the queue absorb it. A queue delivers **at least once**, so the handler must be idempotent:
+"""),
+    code('''print(cloud.retries())'''),
+    md("""
+Without idempotency, three deliveries refund ₹7,020. A conditional write on the event ID (write only if it doesn't
+exist yet) makes the second and third do nothing: ₹2,340, once.
+"""),
+    *playground("☁️ 4 · Cloud", "Add the fallback, change the event rate, and read three plans through the policy."),
+    md("""
+## Questions to take back
+1. Could we rebuild our production infrastructure from code alone? How long would it take?
+2. What is our end-to-end availability, and which single dependency costs us the most minutes a month?
+3. Which of our event handlers would do something twice if an event were delivered twice?
+"""),
+    *quick_check(4),
+]

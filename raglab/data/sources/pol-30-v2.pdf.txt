@@ -1,0 +1,23 @@
+ExampleBank · POL-30 v2 · SMS and email alerts
+
+SMS AND EMAIL ALERTS
+Effective 2026-05-01 · Version 2
+
+§1 SMS alerts
+SMS alerts are free. We send one for
+every payment over ₹500, when your
+balance is low, and when a reversal or
+refund reaches your account.
+
+§2 Turning alerts on or off
+Turn alerts on or off in the app under
+Settings > Alerts. Your mobile number
+must be up to date.
+
+§3 Alerts abroad
+SMS alerts sent while you are abroad
+cost ₹2 per message. Email alerts are
+always free.
+
+
+Page 1 · Confidential

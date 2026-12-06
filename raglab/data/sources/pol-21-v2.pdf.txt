@@ -1,0 +1,18 @@
+ExampleBank · POL-21 v2 · International transfers
+
+INTERNATIONAL TRANSFERS
+Effective 2026-06-01 · Version 2
+
+§2 How long it takes
+International transfers arrive within
+1 to 3 working days. Transfers made
+after 3pm are sent the next working
+day.
+
+
+§1 Fees
+Transfer                                     Fee
+SWIFT transfer                               ₹250
+Transfer to an ExampleBank account abroad    Free
+
+Page 1 · Confidential
