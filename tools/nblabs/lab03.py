@@ -19,16 +19,26 @@ have stopped v8.
     concept_header(3),
     md("## Setup"),
     code(SETUP),
-    code('''from deplab import checks, models, world'''),
+    code('''# Load the course helpers: checks, model tools and the bank's pretend world.
+#   Why: trained models need their own release process.
+from deplab import checks, models, world'''),
     md(f"""
 ## Part A · The nightly retrain {concept_tag(25)}
 
 An **Airflow** DAG runs when new labelled clicks arrive (a dataset trigger, not a clock). GPU tasks share a pool of 2
 slots. Each day is its own **partition**, so a backfill can run days in parallel.
 """),
-    code('''display(pd.DataFrame(models.DAG, columns=["task", "minutes", "pool"]))
+    code('''# Show the training steps, their minutes and which machines they use.
+#   Why: plan the training pipeline.
+display(pd.DataFrame(models.DAG, columns=["task", "minutes", "pool"]))
+# Print a summary.
+#   Why: total time and cost.
 print(models.dag_summary())
+# Show what re-running old data costs (backfill).
+#   Why: a cost to plan for.
 display(pd.DataFrame(models.backfill_table()))
+# Print the 1 December service promise.
+#   Why: what the pipeline must meet.
 print(models.SLA_1_DEC)'''),
     md("""
 112 GPU minutes a night, well inside the 600-minute budget. Backfilling 30 days takes **25 h** one at a time, **7 h**
@@ -39,8 +49,14 @@ four at a time. The 1 December run registered its candidate at 01:58, 62 minutes
 **MLflow** records every run: parameters, metrics, tags, artefacts. Meera trained v8 with 5 seeds on the same fixed
 evaluation set:
 """),
-    code('''print("v8 seeds:", models.SEEDS_V8, "→", models.seed_stats(), "· v7:", models.V7)
+    code('''# Print version 8's scores across seeds, its average and spread, and version 7's.
+#   Why: one run can be lucky; several show the real score.
+print("v8 seeds:", models.SEEDS_V8, "→", models.seed_stats(), "· v7:", models.V7)
+# Check a run for missing tags.
+#   Why: a run you can't trace can't be released.
 print("missing tags on a run:", models.run_ok({"git_commit": "4f2e91c", "seed": 0}))
+# Print the storage needed a month without a retention rule.
+#   Why: old runs pile up.
 print("storage a month without retention:", models.storage_tb(), "TB")'''),
     md("""
 Seeds alone move nDCG by about 0.003. A gain is **real** when it's bigger than a few standard deviations of that
@@ -49,21 +65,45 @@ noise. Two models each have their own noise, so combine them: pooled sd = √(sd
 **✏️ Exercise 1 · Real gain.** Write `real_gain(mean_new, sd_new, mean_old, sd_old, k=3)`: return `True` when
 `mean_new − mean_old` is greater than `k × pooled sd`.
 """),
-    code('''import math
+    code('''# Load the maths tools.
+#   Why: for the square root.
+import math
 
+# Define whether a gain is real, not just noise.
+#   Why: don't ship a "better" model that's only luckier.
 def real_gain(mean_new, sd_new, mean_old, sd_old, k=3):
+    # The gain must beat 3 times the combined spread.
+    #   Why: a safe margin against chance.
     return mean_new - mean_old > k * math.sqrt(sd_new ** 2 + sd_old ** 2)
 
+# Check your function.
+#   Why: the results below depend on it.
 real_gain = checks.check_real_gain(real_gain)
+# Print the result for v8 against v7.
+#   Why: a real gain.
 print("v8 vs v7:", real_gain(0.810, 0.003, 0.780, 0.004), models.real_gain(0.810, 0.003, 0.780, 0.004))
+# Print it for a tiny gain.
+#   Why: just noise.
 print("a 0.005 'gain':", real_gain(0.805, 0.004, 0.800, 0.004), models.real_gain(0.805, 0.004, 0.800, 0.004))''',
-         '''import math
+         '''# Load the maths tools.
+#   Why: for the square root.
+import math
 
+# Define whether a gain is real, not just noise.
+#   Why: don't ship a "better" model that's only luckier.
 def real_gain(mean_new, sd_new, mean_old, sd_old, k=3):
+    # Your turn: compare the gain with the combined spread.
+    #   Why: don't ship a "better" model that's only luckier.
     raise NotImplementedError   # ✏️ gain > k × √(sd_new² + sd_old²)
 
+# Check your function.
+#   Why: the results below depend on it.
 real_gain = checks.check_real_gain(real_gain)
+# Print the result for v8 against v7.
+#   Why: a real gain.
 print("v8 vs v7:", real_gain(0.810, 0.003, 0.780, 0.004), models.real_gain(0.810, 0.003, 0.780, 0.004))
+# Print it for a tiny gain.
+#   Why: just noise.
 print("a 0.005 'gain':", real_gain(0.805, 0.004, 0.800, 0.004), models.real_gain(0.805, 0.004, 0.800, 0.004))'''),
     md("""
 v8's gain of 0.030 is **6 pooled sd**: real. A 0.005 gain is 0.9 sd: noise. So v8 really was more accurate. What
@@ -73,10 +113,20 @@ nobody checked was its speed.
 
 A model version is more than a score: latency and cost go on the model card too.
 """),
-    code('''display(pd.DataFrame(models.cost_table()))
+    code('''# Show the cost of each model version.
+#   Why: better must also be affordable.
+display(pd.DataFrame(models.cost_table()))
+# Check versions 8 and 8.1 in shadow.
+#   Why: run the new model on real traffic without customers seeing it.
 for v in ("v8", "v8.1"):
+    # Print the shadow result.
+    #   Why: is it safe to switch?
     print(models.shadow_check(v))
+# Try three kinds of change.
+#   Why: each needs a different version number.
 for change in ("new training data, same features", "new features or architecture", "different input or output contract"):
+    # Print the version bump for each.
+    #   Why: tells users whether something might break.
     print(f"{change:40} → {models.semver(change)} version")'''),
     md("""
 v8 takes 140 ms per batch against v7's 45: **3.1×** slower and 3.1× the cost ($2.2 a day instead of $0.7). A **24-hour
@@ -88,11 +138,23 @@ v8.1 keeps most of the gain (0.805) at 1.2× and passes.
 Pods load whatever the `production` alias points at. Moving it needs four pieces of evidence; `previous` stays warm
 for rollback.
 """),
-    code('''reg = models.Registry()
+    code('''# Start a model registry.
+#   Why: one place records which model is live and why.
+reg = models.Registry()
+# Try to promote v8 with only an eval report.
+#   Why: must be refused without full evidence.
 print(reg.promote("v8", {"eval report": "run 812"}, "14:00"))
+# Promote v8 with all the evidence.
+#   Why: allowed now.
 print(reg.promote("v8", {e: "✓" for e in models.EVIDENCE}, "14:00"))
+# Roll back.
+#   Why: a bad model must be reversible in minutes.
 print(reg.rollback("14:10"))
+# Print the aliases.
+#   Why: which version is live now.
 print("aliases:", reg.aliases)
+# Show the 3 December incident.
+#   Why: a real case where rollback mattered.
 display(pd.DataFrame(world.INCIDENT, columns=["3 December", "what happened"]))'''),
     md("""
 On 3 December the promotion had evidence for accuracy but no shadow report. At 14:10 Kiran moved the alias back to

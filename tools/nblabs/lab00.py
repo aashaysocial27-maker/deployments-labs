@@ -21,8 +21,14 @@ Meera (ML), Neha (security) and the pipeline will carry it from merge to Asha's 
 """),
     md("## Setup"),
     code(SETUP),
-    code('''from deplab import bridge, checks, concepts, world
+    code('''# Load the course helpers: the bridge, checks, concepts and the bank's pretend world.
+#   Why: they let you practise shipping changes safely, with no real customers.
+from deplab import bridge, checks, concepts, world
+# Load tools to show web content in the notebook.
+#   Why: the concept map is drawn as a web page.
 from IPython.display import HTML, display
+# Show the map linking each deployment concept to the earlier tracks.
+#   Why: build on what learners already know.
 display(HTML(concepts.map_html()))'''),
     md("""
 ## Part A · One change, two answers
@@ -30,7 +36,11 @@ display(HTML(concepts.map_html()))'''),
 The same question, before and after the PR. The "critical case" is the eval check that the refund time matches
 POL-12 §3.
 """),
-    code('''for k, v in bridge.one_change().items():
+    code('''# Go through one change, from edit to customers, part by part.
+#   Why: a one-line prompt change still has to travel the whole path.
+for k, v in bridge.one_change().items():
+    # Print each part.
+    #   Why: see every step it passes through.
     print(f"{k}:\\n   {v}\\n")'''),
     md("""
 v12 fails the critical case; v13 passes it. A one-sentence change to a prompt alters what a million customers a day
@@ -40,7 +50,11 @@ hear, so it goes through the same path as code: tested, released gradually, read
 
 From merge to every customer, the seven steps of this track:
 """),
-    code('''display(pd.DataFrame(bridge.anatomy()))
+    code('''# Show the parts of a deployment.
+#   Why: each one can fail.
+display(pd.DataFrame(bridge.anatomy()))
+# Show the scale it runs at.
+#   Why: small mistakes affect many customers.
 display(pd.DataFrame(bridge.scale()))'''),
     md("""
 ## Part C · Speed and stability, as numbers
@@ -51,15 +65,31 @@ Teams measure delivery with four numbers (DORA): **deploys a week**, **lead time
 **✏️ Exercise 1 · Failed changes a week.** Write `failed_per_week(deploys, change_failure_rate)`: deploys × change
 failure rate, rounded to 2 places.
 """),
-    code('''def failed_per_week(deploys, change_failure_rate):
+    code('''# Define how many changes a week fail.
+#   Why: the number customers actually feel.
+def failed_per_week(deploys, change_failure_rate):
+    # Deploys a week times the share that fail.
+    #   Why: shipping more often needs a lower failure rate.
     return round(deploys * change_failure_rate, 2)
 
+# Check your function.
+#   Why: the number below depends on it.
 failed_per_week = checks.check_failed_per_week(failed_per_week)
+# Print the failures for 12 deploys at 4%.
+#   Why: about one bad change every two weeks.
 print("failed changes a week:", failed_per_week(12, 0.04))''',
-         '''def failed_per_week(deploys, change_failure_rate):
+         '''# Define how many changes a week fail.
+#   Why: the number customers actually feel.
+def failed_per_week(deploys, change_failure_rate):
+    # Your turn: work out the failed changes a week.
+    #   Why: the number customers actually feel.
     raise NotImplementedError   # ✏️ deploys × rate, rounded to 2 places
 
+# Check your function.
+#   Why: the number below depends on it.
 failed_per_week = checks.check_failed_per_week(failed_per_week)
+# Print the failures for 12 deploys at 4%.
+#   Why: about one bad change every two weeks.
 print("failed changes a week:", failed_per_week(12, 0.04))'''),
     md("""
 About **0.48** a week: roughly one bad change every two weeks. Each one is caught by an alert, rolled back and
@@ -68,13 +98,17 @@ test and to undo.
 
 ## Part D · What changes from the Security track
 """),
-    code('''display(pd.DataFrame(bridge.what_changes()))'''),
+    code('''# Show what changes when an AI app is deployed instead of normal code.
+#   Why: prompts and models change behaviour without a code change.
+display(pd.DataFrame(bridge.what_changes()))'''),
     md("""
 ## Part E · The journey
 
 Where PR #4412 goes in each lab, and which concepts it meets:
 """),
-    code('''display(pd.DataFrame(bridge.journey()))'''),
+    code('''# Show the journey through the course's labs.
+#   Why: see where each skill is built.
+display(pd.DataFrame(bridge.journey()))'''),
     *playground("🌉 0 · From security to deployment", "Press the button to see PR #4412's two answers and its path."),
     md("""
 ## Questions to take back

@@ -17,26 +17,40 @@ resources in all. Nobody clicks them into existence; they're code, reviewed like
     concept_header(4),
     md("## Setup"),
     code(SETUP),
-    code('''from deplab import checks, cloud'''),
+    code('''# Load the course helpers: checks and cloud tools.
+#   Why: the cloud setup is code too, and needs the same care.
+from deplab import checks, cloud'''),
     md(f"""
 ## Part A · Infrastructure as code {concept_tag(9)}
 
 **Terraform** describes the resources; `plan` shows what will change; `apply` changes it, from CI only. One state
 file for everything is slow to plan and dangerous to apply, so Kiran split it into six stacks.
 """),
-    code('''display(pd.DataFrame(cloud.STACKS.items(), columns=["stack", "resources"]))
+    code('''# Show each infrastructure stack and its resources.
+#   Why: small stacks limit what one change can break.
+display(pd.DataFrame(cloud.STACKS.items(), columns=["stack", "resources"]))
+# Print the worst one change could break (blast radius).
+#   Why: keep it small.
 print(cloud.blast_radius())
+# Print the cost change from a plan.
+#   Why: see the bill before applying.
 print(cloud.cost_diff())'''),
     md("""
 Plans run in 8 s instead of 40, and a bad apply can touch at most 41 resources instead of 180. Every plan carries a
 **cost diff**: doubling the GPU pool adds $1,460 a month, and someone has to say yes. **Policy as code** (conftest)
 reads the plan before anyone approves it:
 """),
-    code('''for name, plan in [("destroys the database", {"delete": ["aws_db_instance.main"]}),
+    code('''# Four planned changes: deleting the database, doubling GPUs, opening SSH to the internet, and adding a log bucket.
+#   Why: some changes must be blocked or reviewed automatically.
+for name, plan in [("destroys the database", {"delete": ["aws_db_instance.main"]}),
                    ("GPU pool 2 → 4", {"monthly_delta": 1_460}),
                    ("opens SSH to the internet", {"create": ["aws_security_group_rule.ssh_0.0.0.0/0"]}),
                    ("adds a log bucket", {"create": ["aws_s3_bucket.logs"]})]:
+    # Print the policy decision for each.
+    #   Why: dangerous changes stop before they run.
     print(f"{name:28} → {cloud.plan_policy(plan)}")
+# Print the results across 140 infrastructure changes.
+#   Why: what the policy caught in practice.
 print("140 infra PRs:", cloud.POLICY_140)'''),
     md(f"""
 ## Part B · How available is it, end to end? {concept_tag(7)}
@@ -47,22 +61,52 @@ together: 1 − (1 − a)ⁿ. Three zones at 99.5 % each are 1 − 0.005³ ≈ 9
 **✏️ Exercise 1 · End to end.** Write `end_to_end(parts)`: multiply the parts together; a tuple `(a, n)` means n
 copies of availability a, any one enough. Round to 4 places.
 """),
-    code('''def end_to_end(parts):
+    code('''# Define the availability of a chain of parts.
+#   Why: the service is only up when every part is.
+def end_to_end(parts):
+    # Start at 100%.
+    #   Why: each part can only lower it.
     out = 1.0
+    # Go through each part.
+    #   Why: all must be up.
     for p in parts:
+        # Multiply by its availability; for copies, by the chance not all are down.
+        #   Why: copies raise a part's availability sharply.
         out *= 1 - (1 - p[0]) ** p[1] if isinstance(p, tuple) else p
+    # Return it, to 4 places.
+    #   Why: the service's availability.
     return round(out, 4)
 
+# Check your function.
+#   Why: the result below depends on it.
 end_to_end = checks.check_end_to_end(end_to_end)
+# Show each part's availability.
+#   Why: the weakest link stands out.
 display(pd.DataFrame(cloud.PARTS, columns=["part", "availability (or copies)"]))
+# Print the end-to-end availability.
+#   Why: lower than any single part.
 print("end to end:", end_to_end([(0.995, 3), 0.9995, 0.999, 0.9999]))''',
-         '''def end_to_end(parts):
+         '''# Define the availability of a chain of parts.
+#   Why: the service is only up when every part is.
+def end_to_end(parts):
+    # Your turn: multiply the parts' availabilities, handling copies.
+    #   Why: the service is only up when every part is.
     raise NotImplementedError   # ✏️ multiply; a tuple (a, n) → 1 − (1 − a) ** n; round to 4
 
+# Check your function.
+#   Why: the result below depends on it.
 end_to_end = checks.check_end_to_end(end_to_end)
+# Show each part's availability.
+#   Why: the weakest link stands out.
 display(pd.DataFrame(cloud.PARTS, columns=["part", "availability (or copies)"]))
+# Print the end-to-end availability.
+#   Why: lower than any single part.
 print("end to end:", end_to_end([(0.995, 3), 0.9995, 0.999, 0.9999]))'''),
-    code('''print("without a fallback:", cloud.availability())
+    code('''# Print the availability without a fallback.
+#   Why: the baseline.
+print("without a fallback:", cloud.availability())
+# Print it with a handover to a person as a fallback.
+#   Why: customers still get help when the AI is down.
 print("with a human-handover fallback:", cloud.availability(fallback=True))'''),
     md("""
 **99.84 %**: about 69 minutes down a month, 43 of them from the LLM API, 22 from Postgres. The zones are no longer
@@ -74,14 +118,22 @@ lifts it to **99.90 %**. Game days (planned failure drills) check that the fallb
 Dispute events (PowerCo's refund confirmations) arrive in bursts and go through a queue to a function. How many run at
 once? **Little's law**: in flight = arrival rate × time each takes.
 """),
-    code('''for rate, secs in [(12, 1.5), (60, 1.5), (60, 3.0), (20, 2.5)]:
+    code('''# Try four event rates and durations.
+#   Why: size serverless functions.
+for rate, secs in [(12, 1.5), (60, 1.5), (60, 3.0), (20, 2.5)]:
+    # Print how many run at once.
+    #   Why: limits and costs depend on it.
     print(f"{rate:3} events/s × {secs} s = {cloud.concurrency(rate, secs)} running at once")
+# Print the serverless cost.
+#   Why: compare with always-on servers.
 print(cloud.serverless_cost())'''),
     md("""
 12 a second at 1.5 s is 18 concurrent; a surge of 60 is 90; if the LLM slows to 3 s, it doubles to 180. Reserved
 concurrency and the queue absorb it. A queue delivers **at least once**, so the handler must be idempotent:
 """),
-    code('''print(cloud.retries())'''),
+    code('''# Print the retry policy and what it causes.
+#   Why: careless retries multiply load during an outage.
+print(cloud.retries())'''),
     md("""
 Without idempotency, three deliveries refund ₹7,020. A conditional write on the event ID (write only if it doesn't
 exist yet) makes the second and third do nothing: ₹2,340, once.

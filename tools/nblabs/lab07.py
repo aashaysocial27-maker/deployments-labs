@@ -18,19 +18,29 @@ possible.
     concept_header(7),
     md("## Setup"),
     code(SETUP),
-    code('''from deplab import checks, operate'''),
+    code('''# Load the course helpers: checks and operations tools.
+#   Why: once live, the service must be watched and fixed fast.
+from deplab import checks, operate'''),
     md(f"""
 ## Part A · Three probes, three jobs {concept_tag(10)}
 
 Kubernetes asks each pod three different questions. Each detects trouble after period × failure threshold seconds.
 """),
-    code('''display(pd.DataFrame(operate.probe_table()))
+    code('''# Show the health checks (probes) and what each does.
+#   Why: wrong probes restart healthy servers or keep broken ones.
+display(pd.DataFrame(operate.probe_table()))
+# Print false restarts a day across 24 pods.
+#   Why: each restart drops customers mid-chat.
 print("false restarts a day across 24 pods:", operate.false_restarts_a_day())'''),
     md("""
 Readiness answers "can **this pod** serve?". If it checks a dependency every pod shares, one slow dependency takes
 every pod out at once. A 40-second Redis slowdown, both ways:
 """),
-    code('''print("readiness checks shared Redis:", operate.redis_blip(True))
+    code('''# Print what happens in a cache blip when the readiness check includes the shared cache.
+#   Why: one shared blip can take every pod out at once.
+print("readiness checks shared Redis:", operate.redis_blip(True))
+# Print the same when it checks only the pod itself.
+#   Why: the service keeps running.
 print("readiness checks only the pod:", operate.redis_blip(False))'''),
     md("""
 Shared check: **all 18 pods unready, an outage**. Local check: only pod q8 is out for about 30 s; the rest shed
@@ -44,21 +54,49 @@ rate** is how fast you spend it: 1× uses exactly the budget in 30 days.
 
 **✏️ Exercise 1 · Budget spent.** Write `budget_used(burn, hours)`: burn × hours ÷ 720, rounded to 4 places.
 """),
-    code('''def budget_used(burn, hours):
+    code('''# Define how much of the monthly error budget an incident uses.
+#   Why: the budget says how much failure the promise allows.
+def budget_used(burn, hours):
+    # Burn rate times hours, divided by the 720 hours in a month.
+    #   Why: the share of the month's allowance used.
     return round(burn * hours / 720, 4)
 
+# Check your function.
+#   Why: the numbers below depend on it.
 budget_used = checks.check_budget_used(budget_used)
+# Print the 3 December incident's share.
+#   Why: 16 times too fast for 12 minutes.
 print("3 December, 16× for 12 minutes:", f"{budget_used(16, 0.2):.2%}")
+# Show the alert rules.
+#   Why: when to wake someone up.
 display(pd.DataFrame(operate.rule_table()))''',
-         '''def budget_used(burn, hours):
+         '''# Define how much of the monthly error budget an incident uses.
+#   Why: the budget says how much failure the promise allows.
+def budget_used(burn, hours):
+    # Your turn: work out the share of the error budget used.
+    #   Why: the budget says how much failure the promise allows.
     raise NotImplementedError   # ✏️ burn × hours ÷ 720, rounded to 4
 
+# Check your function.
+#   Why: the numbers below depend on it.
 budget_used = checks.check_budget_used(budget_used)
+# Print the 3 December incident's share.
+#   Why: 16 times too fast for 12 minutes.
 print("3 December, 16× for 12 minutes:", f"{budget_used(16, 0.2):.2%}")
+# Show the alert rules.
+#   Why: when to wake someone up.
 display(pd.DataFrame(operate.rule_table()))'''),
-    code('''print("8 % of replies slow → burn rate", operate.burn_rate(0.08))
+    code('''# Print the burn rate when 8% of replies are slow.
+#   Why: how fast the budget is being used.
+print("8 % of replies slow → burn rate", operate.burn_rate(0.08))
+# Print whether to page someone when both windows are high.
+#   Why: a real, ongoing problem.
 print("page? long window 16×, short window 16×:", operate.should_page(16, 16))
+# Print it when the short window has recovered.
+#   Why: don't wake someone for a problem already fixed.
 print("page? long window 16×, short window 0.5× (already fixed):", operate.should_page(16, 0.5))
+# Print the alert setup.
+#   Why: the agreed rules.
 print(operate.ALERTS)'''),
     md("""
 A 14.4× burn for an hour spends 2 % of the month's budget: page someone. 3 December burned 16× for 12 minutes,
@@ -72,11 +110,23 @@ straight at the v8 promotion.
 Every kind of change has its own undo, and one tool knows them all. Some changes can't be undone; they're labelled
 before they ship.
 """),
-    code('''display(pd.DataFrame(operate.rollback_table()))
+    code('''# Show the rollback options and how fast each is.
+#   Why: the fastest safe undo limits the damage.
+display(pd.DataFrame(operate.rollback_table()))
+# Try four kinds of change.
+#   Why: each is undone differently.
 for change in ("flag", "prompt", "model", "schema contract step"):
+    # Print the right rollback for each.
+    #   Why: flags and prompts undo in seconds; schema changes take steps.
     print(operate.pick_rollback(change))
+# Print the average time to recover.
+#   Why: a key DORA measure.
 print(operate.mttr())
+# Show the 3 December incident timeline.
+#   Why: a real case to learn from.
 display(pd.DataFrame(operate.three_december()))
+# Print this year's incidents.
+#   Why: the trend to improve on.
 print(operate.INCIDENTS_2026)'''),
     md("""
 A flag goes back in 2 s, a prompt in 30 s, a model alias in 2 min, an image in 3 min. MTTR on 3 December was 12
