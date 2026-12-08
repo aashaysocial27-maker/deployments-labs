@@ -18,82 +18,59 @@ SECURITY_REPO = "https://github.com/aashaysocial27-maker/ai-security-labs"
 
 SETUP = f'''# Setup: run this cell first. It finds (or downloads) the course code and your API keys.
 
-# Load Python's standard tools for files, folders and running commands.
-#   Why: the same setup has to work in Colab and on a laptop.
 import os, sys, subprocess, pathlib
+# What: Load Python's standard tools for files, folders and running commands. Why: the same setup has to work in Colab and on a laptop.
 
-# Where the course code lives on GitHub.
-#   Why: Colab starts empty each time, so it needs to know where to fetch the code from.
 REPO_URL = "{REPO_URL}"
-# A download link for the course kit.
-#   Why: learners who get the notebook from the site download the code from there, not from GitHub.
+# What: Where the course code lives on GitHub. Why: Colab starts empty each time, so it needs to know where to fetch the code from.
 KIT_URL = ""          # aibuilderlabs.in fills this in when you download the notebook from the site
+# What: A download link for the course kit. Why: learners who get the notebook from the site download the code from there, not from GitHub.
 
-# A helper that looks for the course folder here, or in any folder above.
-#   Why: on a laptop you open the notebook inside the course folder, so nothing needs downloading.
 def _find_root():
-    # Start from the folder the notebook is running in.
-    #   Why: that's the most likely place for the course folder.
+    # What: A helper that looks for the course folder here, or in any folder above. Why: on a laptop you open the notebook inside the course folder, so nothing needs downloading.
     here = pathlib.Path.cwd()
-    # Check this folder, then each folder above it.
-    #   Why: the notebook may be one or two folders down inside the course folder.
+    # What: Start from the folder the notebook is running in. Why: that's the most likely place for the course folder.
     for p in [here, *here.parents]:
-        # The course folder is the one that contains the deplab code.
-        #   Why: that's the one thing every copy of this course has.
+        # What: Check this folder, then each folder above it. Why: the notebook may be one or two folders down inside the course folder.
         if (p / "deplab" / "__init__.py").exists():
+            # What: The course folder is the one that contains the deplab code. Why: that's the one thing every copy of this course has.
             return p
 
-# Look for the course folder.
-#   Why: if it's already here, the download steps below are skipped.
 ROOT = _find_root()
-# Not found: we're in Colab, opened straight from GitHub or the site.
-#   Why: then the code has to be fetched before anything else can run.
+# What: Look for the course folder. Why: if it's already here, the download steps below are skipped.
 if ROOT is None:                                   # opened in Colab straight from GitHub
-    # Use a folder in Colab's workspace.
-    #   Why: it's where Colab keeps files for this session.
+    # What: Not found: we're in Colab, opened straight from GitHub or the site. Why: then the code has to be fetched before anything else can run.
     ROOT = pathlib.Path("/content/deployments-labs")
-    # If there's a kit link, download the kit from it.
-    #   Why: the site's link always matches the notebook you downloaded.
+    # What: Use a folder in Colab's workspace. Why: it's where Colab keeps files for this session.
     if not ROOT.exists() and KIT_URL:              # the course code, from the link in this notebook
-        # Load the tools to download and unzip a file.
-        #   Why: the kit arrives as one zip file.
+        # What: If there's a kit link, download the kit from it. Why: the site's link always matches the notebook you downloaded.
         import io, urllib.request, zipfile
-        # Download the kit and unzip it into the course folder.
-        #   Why: one download brings all the code and data the labs need.
+        # What: Load the tools to download and unzip a file. Why: the kit arrives as one zip file.
         zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(KIT_URL).read())).extractall(ROOT)
-    # Otherwise, with no kit link, copy the code from GitHub.
-    #   Why: so the notebook also works when opened straight from GitHub.
+        # What: Download the kit and unzip it into the course folder. Why: one download brings all the code and data the labs need.
     elif not ROOT.exists():
+        # What: Otherwise, with no kit link, copy the code from GitHub. Why: so the notebook also works when opened straight from GitHub.
         subprocess.run(["git", "clone", "--depth", "1", REPO_URL, str(ROOT)], check=True)
-# Move into the course folder.
-#   Why: the labs find their files (data, documents, settings) from there.
 os.chdir(ROOT)
-# Tell Python where the course code is.
-#   Why: so lines like "from deplab import ..." work.
+# What: Move into the course folder. Why: the labs find their files (data, documents, settings) from there.
 sys.path.insert(0, str(ROOT))
-# In Colab, install the packages the course needs.
-#   Why: Colab starts fresh each session; on a laptop you install them once yourself.
+# What: Tell Python where the course code is. Why: so lines like "from deplab import ..." work.
 if "google.colab" in sys.modules:
+    # What: In Colab, install the packages the course needs. Why: Colab starts fresh each session; on a laptop you install them once yourself.
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements.txt"], check=True)
 
-# Load pandas, the table tool.
-#   Why: most results in these labs are shown as tables you can compare at a glance.
 import pandas as pd
-# Show longer text in table cells.
-#   Why: answers and documents are easier to judge when you can read them whole.
+# What: Load pandas, the table tool. Why: most results in these labs are shown as tables you can compare at a glance.
 pd.set_option("display.max_colwidth", 140)
-# Load the key helper and the code that sends questions to the models (shared with the LLM track).
-#   Why: keys are read safely, so they never appear in the notebook, and every call is counted and priced.
+# What: Show longer text in table cells. Why: answers and documents are easier to judge when you can read them whole.
 from llmlab import keys, providers
-# Read any API keys you saved in Colab Secrets.
-#   Why: keys stay in Secrets, so sharing this notebook never shares your key (or your bill).
+# What: Load the key helper and the code that sends questions to the models (shared with the LLM track). Why: keys are read safely, so they never appear in the notebook, and every call is counted and priced.
 keys.load_all()            # Claude, OpenAI, Gemini, Grok keys from Colab Secrets; none is fine
-# Say what will answer: real models (if you have keys) or the free offline demo.
-#   Why: know from the start whether the numbers you see are real or a demonstration.
+# What: Read any API keys you saved in Colab Secrets. Why: keys stay in Secrets, so sharing this notebook never shares your key (or your bill).
 print("Answering now:", providers.mode())
-# Show the spending cap for this session.
-#   Why: a safety net, so a loop of experiments can't run up a surprise bill.
-print(f"Real API calls stop once this session spends ${{providers.budget():.2f}}; change it with providers.set_budget(5).")'''
+# What: Say what will answer: real models (if you have keys) or the free offline demo. Why: know from the start whether the numbers you see are real or a demonstration.
+print(f"Real API calls stop once this session spends ${{providers.budget():.2f}}; change it with providers.set_budget(5).")
+# What: Show the spending cap for this session. Why: a safety net, so a loop of experiments can't run up a surprise bill.'''
 
 
 def md(text):
@@ -134,18 +111,13 @@ def concept_tag(*ids: int) -> str:
 
 def quick_check(lab: int) -> list:
     return [md(f"## Quick check\n\nThree questions. Answer with letters, e.g. `quiz.check({lab}, \"b a c\")`."),
-            code(f'''# Load the quiz.
-#   Why: three quick questions show whether the main ideas stuck.
-from deplab import quiz
-# Show Lab {lab}'s three questions.
-#   Why: answer them before reading on; recalling is what makes it stick.
-quiz.show({lab})'''),
-            code(f'''# Check the answers (here, the right ones) and read why each is right.
-#   Why: the explanations show why each wrong option is tempting, which is where real decisions go wrong.
-quiz.check({lab}, quiz.answers({lab}))     # the answers, with explanations''',
-                 f'''# Check your answers and read why each is right.
-#   Why: the explanations show why each wrong option is tempting, which is where real decisions go wrong.
-quiz.check({lab}, "")          # ✏️ your answers, e.g. "b a c"''')]
+            code(f'''from deplab import quiz   # What: Load the quiz. Why: three quick questions show whether the main ideas stuck.
+quiz.show({lab})
+# What: Show Lab {lab}'s three questions. Why: answer them before reading on; recalling is what makes it stick.'''),
+            code(f'''quiz.check({lab}, quiz.answers({lab}))     # the answers, with explanations
+# What: Check the answers (here, the right ones) and read why each is right. Why: the explanations show why each wrong option is tempting, which is where real decisions go wrong.''',
+                 f'''quiz.check({lab}, "")          # ✏️ your answers, e.g. "b a c"
+# What: Check your answers and read why each is right. Why: the explanations show why each wrong option is tempting, which is where real decisions go wrong.''')]
 
 
 def playground(tab: str, what: str) -> list:
@@ -155,10 +127,7 @@ def playground(tab: str, what: str) -> list:
 The **Deployment Playground** shows this lab with buttons instead of code: open the **{tab}** tab. {what}
 In Colab the cell prints a public link you can share with colleagues who don't code (it works while this notebook
 runs).
-"""), code('''# Load the playground: an app that does what this notebook did, with buttons instead of code.
-#   Why: colleagues who don't code can try it themselves.
-from deplab.playground import launch
-# Start it.
-#   Why: share the link with your team, so a decision can be agreed together.
-app = launch()
+"""), code('''from deplab.playground import launch
+# What: Load the playground: an app that does what this notebook did, with buttons instead of code. Why: colleagues who don't code can try it themselves.
+app = launch()   # What: Start it. Why: share the link with your team, so a decision can be agreed together.
 # To stop the app when you're done, run: app.close()''')]
