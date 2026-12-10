@@ -68,7 +68,7 @@ def four_ways(question: str = ASHA, model: str = "haiku", session: dict | None =
 
 
 def cost_table(model: str = "haiku", per_day: int = PER_DAY) -> list[dict]:
-    """Tokens per question and cost a month at 300,000 questions a day, for each way (LLM 4 and 12), at the real
+    """Tokens per question and cost a month at 300,000 questions a day, for each way (LLM 12 and 13), at the real
     library's sizes: a document is about 12.5 chunks (2,000 tokens), a chunk about 160 tokens."""
     card = models.get(model)
     system, question, answer = 80, 25, 120

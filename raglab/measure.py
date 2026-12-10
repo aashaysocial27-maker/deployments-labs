@@ -1,4 +1,4 @@
-"""Step 7 · Measure: concepts 14 (recall@k) and 21 (MRR and nDCG).
+"""Step 7 · Measure: concepts 20 (recall@k) and 21 (MRR and nDCG).
 
     from raglab import measure
     GOLDEN = measure.GOLDEN                                     # 40 questions, each with the text that answers it
@@ -40,7 +40,7 @@ def first_hit(item: dict, chunks) -> int | None:
 
 
 def recall_at(item: dict, chunks, k: int) -> bool:
-    """Concept 14: is a chunk with the answer in the top k?"""
+    """Concept 20: is a chunk with the answer in the top k?"""
     r = first_hit(item, chunks)
     return r is not None and r <= k
 

@@ -1,5 +1,5 @@
-"""Step 4 · Loop & plan: the agent loop (Agents 4), ReAct (5), planning (23), parallel steps (28), reflection (24) and
-stop conditions (6).
+"""Step 4 · Loop & plan: the agent loop (Agents 14), ReAct (15), planning (16), parallel steps (17), reflection (18) and
+stop conditions (19).
 
 Two drivers run the same loop:
 - the **offline policy**: fixed, readable rules that decide each step for Asha's task, with a ReAct thought. Not a
@@ -43,7 +43,7 @@ LOOP_TOOLS = ["find_debits", "search_policy", "web_search", "ask_powerco_agent",
 
 @dataclass
 class Limits:
-    """Stop conditions (Agents 6). The decks set each about 1.3× the 99th percentile of successful runs."""
+    """Stop conditions (Agents 19). The decks set each about 1.3× the 99th percentile of successful runs."""
     max_turns: int = 10
     max_tool_calls: int = 16
     max_seconds: float = 30.0
@@ -122,7 +122,7 @@ def offline_policy(obs: list[dict], turn: int) -> dict:
 
 def draft_reply(obs: list[dict]) -> str:
     """The first draft, as a writer working from everything in the window might write it. It borrows the news
-    site's '3 days': reflection (Agents 24) has to catch that."""
+    site's '3 days': reflection (Agents 18) has to catch that."""
     dispute = _known(obs, "create_dispute")
     partner = _known(obs, "ask_powerco_agent")
     confirmed = "PowerCo confirmed the double charge. " if partner and partner.get("duplicate") else ""
@@ -132,7 +132,7 @@ def draft_reply(obs: list[dict]) -> str:
 
 # ------------------------------------------------------------------ the harness: one loop, any driver
 def _execute(w: world.World, name: str, args: dict, validate: bool) -> dict:
-    """Validate (Agents 30), run, and retry an SMS timeout once with the same key (Agents 2)."""
+    """Validate (Agents 5), run, and retry an SMS timeout once with the same key (Agents 7)."""
     if validate:
         failed = [c for c in tooling.validate(name, args) if not c["ok"]]
         if failed:
@@ -248,7 +248,7 @@ def summary(r: Run) -> dict:
             "cost": f"{r.usd * 100:.2f}¢", "side effects": len(r.world.side_effects)}
 
 
-# ------------------------------------------------------------------ Agents 4 · why the loop costs what it costs
+# ------------------------------------------------------------------ Agents 14 · why the loop costs what it costs
 def loop_tokens(turns: int = 6, cache: bool = True) -> list[dict]:
     rows = []
     for t in range(1, turns + 1):
@@ -272,7 +272,7 @@ def growth(max_turns: int = 20) -> list[dict]:
             for n in (1, 3, 6, 10, 15, max_turns)]
 
 
-# ------------------------------------------------------------------ Agents 23 · planning
+# ------------------------------------------------------------------ Agents 16 · planning
 PLAN = [   # a DAG: step, depends on, tool, seconds
     {"step": "A", "do": "find Asha's PowerCo payments", "after": "", "tool": "find_debits", "seconds": 0.6},
     {"step": "B", "do": "read the duplicate-payment policy", "after": "", "tool": "search_policy", "seconds": 0.4},
@@ -297,7 +297,7 @@ def critical_path(plan=PLAN) -> dict:
             "independent steps together (s)": round(max(done.values()), 2)}
 
 
-# ------------------------------------------------------------------ Agents 28 · parallel steps
+# ------------------------------------------------------------------ Agents 17 · parallel steps
 def parallel_time(seconds=(0.4, 0.6, 1.5)) -> dict:
     return {"lookups (s)": list(seconds), "one after another": round(sum(seconds), 2),
             "at the same time": max(seconds), "saved": round(sum(seconds) - max(seconds), 2)}
@@ -308,9 +308,9 @@ def amdahl(parallel_share: float, workers: int) -> float:
     return 1 / ((1 - parallel_share) + parallel_share / workers)
 
 
-# ------------------------------------------------------------------ Agents 24 · reflection
+# ------------------------------------------------------------------ Agents 18 · reflection
 def fact_sheet(obs: list[dict]) -> list[dict]:
-    """Typed facts with their sources: what a reviewer (or a writer, Agents 25) may rely on."""
+    """Typed facts with their sources: what a reviewer (or a writer, Agents 34) may rely on."""
     facts = []
     if d := _known(obs, "find_debits"):
         dup = world.duplicate(d["debits"])

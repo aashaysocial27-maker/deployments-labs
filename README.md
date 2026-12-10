@@ -22,13 +22,13 @@ It's the seventh track:
 | Lab | Step | Concepts | Notebook | Manager guide |
 |---|---|---|---|---|
 | 0 | From security to deployment | the bridge: one change, two answers, DORA, what changes, the journey | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/00_from_security_to_deployment.ipynb) | [15 minutes](docs/guides/lab00_for_managers.md) |
-| 1 | Package | 1 Docker · 2 Docker Compose · 6 Environment configs · 20 Ollama for local models | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/01_package.ipynb) | [guide](docs/guides/lab01_for_managers.md) |
-| 2 | Automate | 3 CI/CD pipelines · 4 GitHub Actions · 27 Dependency scanning · 26 Container image scanning · 12 Prompt versioning · 5 Eval gates in CI | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/02_automate.ipynb) | [guide](docs/guides/lab02_for_managers.md) |
-| 3 | Models | 25 Pipeline orchestration with Airflow · 24 Experiment tracking with MLflow · 22 Model versioning · 23 Model registry | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/03_models.ipynb) | [guide](docs/guides/lab03_for_managers.md) |
-| 4 | Cloud | 9 Infrastructure as Code · 7 Cloud deployment · 8 Serverless functions | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/04_cloud.ipynb) | [guide](docs/guides/lab04_for_managers.md) |
-| 5 | Scale | 17 Kubernetes basics · 18 Autoscaling · 19 GPU instances | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/05_scale.ipynb) | [guide](docs/guides/lab05_for_managers.md) |
-| 6 | Release | 16 Rolling deployments · 15 Blue/green deployments · 14 Canary releases · 21 Feature flags | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/06_release.ipynb) | [guide](docs/guides/lab06_for_managers.md) |
-| 7 | Operate | 10 Health checks · 11 Alerts and dashboards · 13 Rollbacks | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/07_operate.ipynb) | [guide](docs/guides/lab07_for_managers.md) |
+| 1 | Package | 1 Docker · 2 Docker Compose · 3 Environment configs · 4 Ollama for local models | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/01_package.ipynb) | [guide](docs/guides/lab01_for_managers.md) |
+| 2 | Automate | 5 CI/CD pipelines · 6 GitHub Actions · 7 Dependency scanning · 8 Container image scanning · 9 Prompt versioning · 10 Eval gates in CI | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/02_automate.ipynb) | [guide](docs/guides/lab02_for_managers.md) |
+| 3 | Models | 11 Pipeline orchestration with Airflow · 12 Experiment tracking with MLflow · 13 Model versioning · 14 Model registry | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/03_models.ipynb) | [guide](docs/guides/lab03_for_managers.md) |
+| 4 | Cloud | 15 Infrastructure as Code · 16 Cloud deployment · 17 Serverless functions | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/04_cloud.ipynb) | [guide](docs/guides/lab04_for_managers.md) |
+| 5 | Scale | 18 Kubernetes basics · 19 Autoscaling · 20 GPU instances | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/05_scale.ipynb) | [guide](docs/guides/lab05_for_managers.md) |
+| 6 | Release | 21 Rolling deployments · 22 Blue/green deployments · 23 Canary releases · 24 Feature flags | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/06_release.ipynb) | [guide](docs/guides/lab06_for_managers.md) |
+| 7 | Operate | 25 Health checks · 26 Alerts and dashboards · 27 Rollbacks | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/07_operate.ipynb) | [guide](docs/guides/lab07_for_managers.md) |
 | 8 | **Capstone** | the deployment platform: release budget, monthly plan, decision register, incident playbook | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/deployments-labs/blob/main/notebooks/08_capstone.ipynb) | [reading guide](docs/guides/capstone_for_managers.md) |
 
 Running it for a group? See the [facilitator guide](docs/facilitator_guide.md), the [quick checks](docs/quizzes.md)
@@ -56,7 +56,7 @@ Students go LLM → RAG → System Design → Agents → Evals → Security → 
 it **uses**, and only those:
 
 - A **"⬅ From earlier tracks"** box opens every lab: one line per earlier concept, linked to the notebook that teaches
-  it. For example, in Lab 2: *Deploy 5 uses Evals 6 · Regression evals in CI* (the paired regression test from Evals
+  it. For example, in Lab 2: *Deploy 10 uses Evals 19 · Regression evals in CI* (the paired regression test from Evals
   is the gate's verdict). Nothing is taught twice: click to revisit, or skip if you remember.
 - Concepts that are new in this track (Docker, Docker Compose, infrastructure as code, rolling deployments) have no
   back-links.

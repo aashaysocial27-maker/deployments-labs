@@ -1,4 +1,4 @@
-"""Concept 15 · HNSW indexes: find the nearest vectors fast, without checking every one.
+"""Concept 8 · HNSW indexes: find the nearest vectors fast, without checking every one.
 
     from raglab import index
     flat = index.Flat(vectors)                  # checks every vector: exact, slow at scale

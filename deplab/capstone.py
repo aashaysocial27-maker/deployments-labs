@@ -23,16 +23,16 @@ class Design:
 
 
 def release(d: Design = Design()) -> list[dict]:
-    rows = [{"stage": "Pipeline: lint, unit, build, scans, integration", "minutes": 9, "$": 0.30, "concepts": "3, 4, 27, 26"},
-            {"stage": "Smoke eval (200 cases)", "minutes": 3, "$": 4.00, "concepts": "5, 12"}]
+    rows = [{"stage": "Pipeline: lint, unit, build, scans, integration", "minutes": 9, "$": 0.30, "concepts": "5, 6, 7, 8"},
+            {"stage": "Smoke eval (200 cases)", "minutes": 3, "$": 4.00, "concepts": "10, 9"}]
     if d.paired_eval_gate:
         rows.append({"stage": "Full paired eval (2,400 × 3), runs during review", "minutes": 0, "$": 140.00,
-                     "concepts": "5"})
-    rows += [{"stage": "Review and approval", "minutes": 125, "$": 0.00, "concepts": "3"},
-             {"stage": "Staging deploy + checks", "minutes": 6, "$": 0.10, "concepts": "6, 16"}]
+                     "concepts": "10"})
+    rows += [{"stage": "Review and approval", "minutes": 125, "$": 0.00, "concepts": "5"},
+             {"stage": "Staging deploy + checks", "minutes": 6, "$": 0.10, "concepts": "3, 21"}]
     if d.canary_analysis:
-        rows.append({"stage": "Canary 1 → 10 → 50 % with analysis", "minutes": 75, "$": 1.50, "concepts": "14, 21"})
-    rows.append({"stage": "100 % and watch for an hour", "minutes": 60, "$": 0.00, "concepts": "10, 11, 13"})
+        rows.append({"stage": "Canary 1 → 10 → 50 % with analysis", "minutes": 75, "$": 1.50, "concepts": "23, 24"})
+    rows.append({"stage": "100 % and watch for an hour", "minutes": 60, "$": 0.00, "concepts": "25, 26, 27"})
     rows.append({"stage": "Total for one release", "minutes": sum(r["minutes"] for r in rows),
                  "$": round(sum(r["$"] for r in rows), 2), "concepts": ""})
     return rows
@@ -44,17 +44,17 @@ def hours(rows: list[dict]) -> float:
 
 def monthly(d: Design = Design()) -> list[dict]:
     api = 2_100 * (1 if d.right_sizing else 2_700 / 2_100) / (1 if d.autoscaling else 0.65)
-    rows = [("API pods (17, 18)", "24 pods at peak, 9 at night" if d.autoscaling else "sized for peak all day", api),
-            ("Reranker GPUs (19)", "3 GPUs, batched" if d.gpu_batching else "batch 1-32, no wait",
+    rows = [("API pods (18, 19)", "24 pods at peak, 9 at night" if d.autoscaling else "sized for peak all day", api),
+            ("Reranker GPUs (20)", "3 GPUs, batched" if d.gpu_batching else "batch 1-32, no wait",
              1_650 * (1 if d.gpu_batching else 700 / 480)),
-            ("Other GPU: training, evals (19, 25)", "nightly retrain, 2-slot pool", 1_650),
-            ("Postgres, multi-AZ (7)", "primary + standby", 900),
-            ("Network, load balancers (7)", "3 zones", 600),
-            ("LLM API (19)", "1 M replies a day", 2_500),
-            ("Functions and queue (8)", "dispute events", 230),
-            ("Storage: images, models, runs (1, 23, 24)", "with retention" if d.artefact_retention
+            ("Other GPU: training, evals (20, 11)", "nightly retrain, 2-slot pool", 1_650),
+            ("Postgres, multi-AZ (16)", "primary + standby", 900),
+            ("Network, load balancers (16)", "3 zones", 600),
+            ("LLM API (20)", "1 M replies a day", 2_500),
+            ("Functions and queue (17)", "dispute events", 230),
+            ("Storage: images, models, runs (1, 14, 12)", "with retention" if d.artefact_retention
              else "+2.6 TB a month, a year in", 570 if d.artefact_retention else 1_290),
-            ("CI and evals (3, 5)", "≈ 30 runs a day + nightly full eval" if d.paired_eval_gate else "smoke only",
+            ("CI and evals (5, 10)", "≈ 30 runs a day + nightly full eval" if d.paired_eval_gate else "smoke only",
              600 if d.paired_eval_gate else 180)]
     out = [{"component": c, "volume": v, "$ a month": round(x)} for c, v, x in rows]
     out.append({"component": "Total", "volume": "people are the rest", "$ a month": sum(r["$ a month"] for r in out)})

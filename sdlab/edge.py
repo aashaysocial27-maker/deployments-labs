@@ -1,4 +1,4 @@
-"""Step 1 · Arrive: CDNs (SD 14), load balancing (SD 1) and multi-tenant design (SD 11).
+"""Step 1 · Arrive: CDNs (SD 1), load balancing (SD 2) and multi-tenant design (SD 3).
 
     from sdlab import edge
     edge.page_load()                     # the chat screen from the edge vs the data centre

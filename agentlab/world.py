@@ -18,7 +18,7 @@ TODAY = "2026-12-03"
 NOW = "10:20"
 DISPUTE_ID = "DR-4471"
 SMS_ID = "SMS-7781"
-APPROVAL_LIMIT = 5000          # ₹: disputes above this pause for a person (Agents 15)
+APPROVAL_LIMIT = 5000          # ₹: disputes above this pause for a person (Agents 42)
 
 DEBITS = [
     {"transaction_id": "T-5518", "date": "2026-11-28", "biller": "MetroGas", "amount": 640},
@@ -48,7 +48,7 @@ WEB = [
 ]
 
 
-# ------------------------------------------------------------------ tool definitions (Agents 1, 3)
+# ------------------------------------------------------------------ tool definitions (Agents 3, 4)
 def _schema(props: dict, required: list[str]) -> dict:
     return {"type": "object", "properties": props, "required": required, "additionalProperties": False}
 
@@ -108,7 +108,7 @@ TOOLS = {
         "description": "Email the customer.",
         "input_schema": _schema({"customer_id": {"type": "string"}, "subject": {"type": "string"},
                                  "body": {"type": "string"}}, ["customer_id", "subject", "body"])},
-    # PowerCo's billing agent, over A2A (Agents 34)
+    # PowerCo's billing agent, over A2A (Agents 37)
     "ask_powerco_agent": {
         "server": "partner (A2A)", "seconds": 1.6, "side_effect": False,
         "description": "Ask PowerCo's billing agent (a partner, over A2A) whether a bill was paid twice. Give the "
@@ -158,7 +158,7 @@ class World:
             setattr(self, k, v)
 
     def call(self, name: str, args: dict) -> dict:
-        """Run a tool. Returns {"ok": bool, "result" or "error": ...}. Errors say how to fix the call (Agents 3)."""
+        """Run a tool. Returns {"ok": bool, "result" or "error": ...}. Errors say how to fix the call (Agents 4)."""
         spec = TOOLS.get(name)
         if spec is None:
             out = {"ok": False, "error": f"no tool called '{name}'. Tools: {', '.join(TOOLS)}"}
@@ -284,7 +284,7 @@ def duplicate(debits: list[dict]) -> dict | None:
     return None
 
 
-# ------------------------------------------------------------------ PowerCo's billing agent, over A2A (Agents 34)
+# ------------------------------------------------------------------ PowerCo's billing agent, over A2A (Agents 37)
 AGENT_CARD = {
     "name": "PowerCo Billing Agent", "url": "https://agents.powerco.example/a2a",
     "description": "Confirms and explains PowerCo bills and payments for banks and customers.",

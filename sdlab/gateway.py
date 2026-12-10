@@ -1,4 +1,4 @@
-"""Step 2 · Gateway & route: an LLM gateway (SD 16), model routing (SD 2), and RAG vs fine-tuning (SD 12).
+"""Step 2 · Gateway & route: an LLM gateway (SD 4), model routing (SD 5), and RAG vs fine-tuning (SD 6).
 
     from sdlab import gateway
     gw = gateway.Gateway()
@@ -69,7 +69,7 @@ class Gateway:
         return row
 
 
-# ------------------------------------------------------------------ SD 2 · routing
+# ------------------------------------------------------------------ SD 5 · routing
 MONEY = re.compile(r"charg|twice|duplicate|refund|revers|fee|cost|rate|interest|dispute|fraud|scam|loan|"
                    r"overdraft|swift|complain|penalt|paid", re.I)
 HARD = re.compile(r"\bcompare\b|\bwhich (?:policies|of)\b|\bexplain why\b|\bplan\b", re.I)
@@ -121,7 +121,7 @@ def routing_table(router=route, items=None) -> list[dict]:
             for it in (items or measure.GOLDEN)]
 
 
-# ------------------------------------------------------------------ SD 12 · RAG vs fine-tuning
+# ------------------------------------------------------------------ SD 6 · RAG vs fine-tuning
 def rag_vs_finetune(changes_per_month: int = 4) -> list[dict]:
     """POL-12 changed on 1 September: duplicate bill payments now reversed in 5 working days, not 7.
 

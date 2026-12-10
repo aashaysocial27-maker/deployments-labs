@@ -1,4 +1,4 @@
-"""Step 1 · Understand: intent classification (Agents 7) and skipping the LLM when code can answer (Agents 29).
+"""Step 1 · Understand: intent classification (Agents 1) and skipping the LLM when code can answer (Agents 2).
 
 The offline classifier is a fixed rule (keyword evidence per intent, turned into probabilities with a softmax), not
 a trained model. It is deliberately over-confident before calibration, as trained classifiers often are, so the
@@ -181,7 +181,7 @@ def expected_cost(p_wrong_acted: float, p_asked: float, c_wrong: float = 40.0, c
     return p_wrong_acted * c_wrong + p_asked * c_ask
 
 
-# ------------------------------------------------------------------ Agents 29 · skip the LLM
+# ------------------------------------------------------------------ Agents 2 · skip the LLM
 ROUTES = {   # path: (share of 1 M messages, cost per message in ¢, seconds)
     "code": (0.35, 0.0, 0.05),
     "single call": (0.25, 0.5, 1.2),

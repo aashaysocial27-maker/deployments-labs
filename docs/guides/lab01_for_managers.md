@@ -1,6 +1,6 @@
 # Lab 1 · Package · a 10-minute guide for managers
 
-**Concepts covered:** 1 Docker · 2 Docker Compose · 6 Environment configs · 20 Ollama for local models
+**Concepts covered:** 1 Docker · 2 Docker Compose · 3 Environment configs · 4 Ollama for local models
 **You need:** the playground link. No key needed.
 
 ## Why this matters to you
@@ -10,11 +10,11 @@ Running a model on a laptop is free, but it passed **43/50** smoke cases against
 ## 1 · Image size (3 min) · concept 1
 Open **📦 1 · Package**, move **Image size** from 180 to 1,200 MB and click **Check**: pull time goes from 3 s to 20 s.
 
-## 2 · The 25 November timeout (4 min) · concept 6
+## 2 · The 25 November timeout (4 min) · concept 3
 Set **Prod model timeout** to 5 and click **Check**: `prod timeout >= staging` fails, in CI, before it ships. Try
 debug logging in prod too.
 
-## 3 · A model on a laptop (3 min) · concept 20
+## 3 · A model on a laptop (3 min) · concept 4
 Read **An 8B model on a laptop** and **Self-hosting maths**: it fits in 5 GB; it's for fast iteration, not for
 release evals.
 

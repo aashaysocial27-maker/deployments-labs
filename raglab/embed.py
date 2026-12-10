@@ -1,4 +1,4 @@
-"""Concepts 4 (embeddings) and 5 (cosine similarity).
+"""Concepts 6 (embeddings) and 7 (cosine similarity).
 
     from raglab import embed
     v = embed.embed(["charged twice for my bill", "duplicate bill payment"])     # offline: the toy model
@@ -76,7 +76,7 @@ def available(session: dict | None = None) -> list[str]:
 
 
 def cosine(a, b) -> float:
-    """Concept 5: the angle between two meanings. 1 = same direction, 0 = unrelated."""
+    """Concept 7: the angle between two meanings. 1 = same direction, 0 = unrelated."""
     a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
     na, nb = np.linalg.norm(a), np.linalg.norm(b)
     return float(a @ b / (na * nb)) if na and nb else 0.0

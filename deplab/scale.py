@@ -1,9 +1,9 @@
-"""Step 5 · Scale: Kubernetes (17), autoscaling (18), GPU serving (19)."""
+"""Step 5 · Scale: Kubernetes (18), autoscaling (19), GPU serving (20)."""
 from __future__ import annotations
 
 import math
 
-# ------------------------------------------------------------------ 17 · Kubernetes: requests, packing, PDBs
+# ------------------------------------------------------------------ 18 · Kubernetes: requests, packing, PDBs
 def pods_per_node(node_vcpu: float = 3.9, request_vcpu: float = 0.5) -> int:
     return int(node_vcpu // request_vcpu + 1e-9)
 
@@ -22,7 +22,7 @@ def pdb_may_move(replicas: int = 8, min_available: float = 0.8) -> int:
     return replicas - math.ceil(replicas * min_available)
 
 
-# ------------------------------------------------------------------ 18 · Autoscaling on in-flight requests
+# ------------------------------------------------------------------ 19 · Autoscaling on in-flight requests
 def pods_needed(rate: float, latency_s: float, per_pod: int = 6, cap: int = 30) -> int:
     """In-flight = rate × latency (Little's law); each pod handles per_pod at once; never above the cap."""
     return min(cap, math.ceil(rate * latency_s / per_pod))
@@ -42,7 +42,7 @@ def headroom_needed(growth_per_min: float = 0.2, lag_s: int = 85) -> float:
     return round(growth_per_min * lag_s / 60, 2)
 
 
-# ------------------------------------------------------------------ 19 · GPU serving: memory, batching, cost
+# ------------------------------------------------------------------ 20 · GPU serving: memory, batching, cost
 def kv_capacity(gpu_gb: float = 80, weights_gb: float = 16, util: float = 1.0, kb_per_token: float = 128) -> dict:
     free = gpu_gb * util - weights_gb
     tokens = free * 1e6 / kb_per_token

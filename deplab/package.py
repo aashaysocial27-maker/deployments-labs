@@ -1,4 +1,4 @@
-"""Step 1 · Package: Docker (1), Docker Compose (2), environment configs (6), Ollama for local models (20)."""
+"""Step 1 · Package: Docker (1), Docker Compose (2), environment configs (3), Ollama for local models (4)."""
 from __future__ import annotations
 
 
@@ -43,8 +43,8 @@ def compose_job(start_s: float = 25, tests_s: float = 150, teardown_s: float = 5
 
 TEST_TIERS = [("unit", "mock object", "$0", "1.5 min", "logic bugs"),
               ("integration", "cassette stub", "$0", "3 min", "wiring, schemas"),
-              ("eval gate (5)", "production model", "$4", "3 min", "answer quality"),
-              ("dev laptop", "Ollama 8B (20)", "$0", "live", "rough behaviour")]
+              ("eval gate (10)", "production model", "$4", "3 min", "answer quality"),
+              ("dev laptop", "Ollama 8B (4)", "$0", "live", "rough behaviour")]
 
 
 def cassette(prompt_hash: str, store: dict) -> dict:
@@ -54,7 +54,7 @@ def cassette(prompt_hash: str, store: dict) -> dict:
     return {"result": "miss: re-record against the real model in a gated job; a human reviews the new answers"}
 
 
-# ------------------------------------------------------------------ 6 · Environment configs: schema + policy
+# ------------------------------------------------------------------ 3 · Environment configs: schema + policy
 DEV = {"model_timeout_s": 10, "replicas_min": 1, "log_level": "debug", "retries": 2,
        "llm_api_secret": "vault:llm/dev", "prompt_channel": "dev"}
 STAGING = {"model_timeout_s": 10, "replicas_min": 2, "log_level": "info", "retries": 2,
@@ -63,7 +63,7 @@ PROD = {"model_timeout_s": 10, "replicas_min": 3, "log_level": "info", "retries"
         "llm_api_secret": "vault:llm/prod", "prompt_channel": "prod"}
 PROD_25_NOV = dict(PROD, model_timeout_s=5)       # the change the nightly diff caught
 
-SCHEMA = {"model_timeout_s": (1, 60), "replicas_min": (1, 30), "retries": (0, 3)}
+SCHEMA = {"model_timeout_s": (1, 60), "replicas_min": (1, 30), "retries": (0, 5)}
 
 
 def check_config(envs: dict) -> list[str]:
@@ -94,7 +94,7 @@ def config_incidents() -> dict:
             "change": f"−{round((1 - (2 / 7) / 1) * 100, -1):.0f} %"}
 
 
-# ------------------------------------------------------------------ 20 · Ollama: memory and the self-host maths
+# ------------------------------------------------------------------ 4 · Ollama: memory and the self-host maths
 def kv_bytes_per_token(layers: int = 32, kv_heads: int = 8, head_dim: int = 128, bytes_each: int = 2) -> int:
     """Keys and values (×2), per layer, per KV head, per dimension: an 8B model with grouped-query attention."""
     return 2 * layers * kv_heads * head_dim * bytes_each
@@ -116,7 +116,7 @@ def self_host_cost(gpu_per_hour: float = 1.00, tokens_per_s: float = 1_500, busy
 WHERE_MODELS_RUN = [("Ollama on a laptop", "development, demos", "$0 marginal", "no"),
                     ("shared dev GPU", "longer experiments", "$730 a month", "no"),
                     ("hosted API", "production answers", "per token", "yes (contract)"),
-                    ("self-hosted vLLM (19)", "fallback, residency", "$0.4-0.6 per 1 M at scale", "no")]
+                    ("self-hosted vLLM (20)", "fallback, residency", "$0.4-0.6 per 1 M at scale", "no")]
 
 BENCH_2_DEC = [{"model": "local 8B (Ollama)", "smoke cases passed": "43 / 50", "tokens / s": 30},
                {"model": "production model", "smoke cases passed": "48 / 50", "tokens / s": "-"}]

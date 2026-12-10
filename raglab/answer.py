@@ -1,4 +1,4 @@
-"""Step 6 · Answer & cite: concepts 13 (citations), 12 (agentic RAG) and 20 (GraphRAG).
+"""Step 6 · Answer & cite: concepts 17 (citations), 18 (agentic RAG) and 19 (GraphRAG).
 
     from raglab import answer
     out = answer.generate(question, chunks, model="haiku")          # the model answers from the chunks, citing IDs
@@ -87,7 +87,7 @@ def generate(question: str, chunks: list[Chunk], model: str = "haiku", history: 
             "guarded": labelled(_bank(grounding.guard(text, docs_for(chunks))), chunks), "result": r}
 
 
-# ----------------------------------------------------------------------------- concept 13
+# ----------------------------------------------------------------------------- concept 17
 def citations(answer_text: str, chunks: list[Chunk]) -> list[dict]:
     """For each claim: the chunk it cites, the sentence in that chunk that supports it best, and whether the
     check passes (the numbers match and most words are there)."""
@@ -108,7 +108,7 @@ def citations(answer_text: str, chunks: list[Chunk]) -> list[dict]:
     return rows
 
 
-# ----------------------------------------------------------------------------- concept 12
+# ----------------------------------------------------------------------------- concept 18
 DECIDE_SCHEMA = {"type": "object", "properties": {
     "action": {"type": "string", "enum": ["search", "answer"]},
     "query": {"type": "string"}, "reason": {"type": "string"}},
@@ -181,7 +181,7 @@ def agent(question: str, retriever: Retriever, model: str | None = None, k: int 
     return {"steps": steps, "chunks": list(notes.values())}
 
 
-# ----------------------------------------------------------------------------- concept 20
+# ----------------------------------------------------------------------------- concept 19
 ENTITIES = {
     "Refund": r"refund|revers|money back|temporary credit|get it back",
     "Duplicate payment": r"duplicate|taken twice|paid twice|paid the same bill twice",
@@ -209,7 +209,7 @@ EXTRACT_SCHEMA = {"type": "object", "properties": {"entities": {"type": "array",
 
 
 def extract_llm(c: Chunk, model: str, session: dict | None = None) -> list[str]:
-    """Entities by a model (structured output, LLM 9), from the same list, so graphs are comparable."""
+    """Entities by a model (structured output, LLM 20), from the same list, so graphs are comparable."""
     r = providers.run(model, providers.Request(
         system="List which of these topics the passage mentions: " + ", ".join(ENTITIES) + ". Reply as JSON.",
         user=c.text, schema=EXTRACT_SCHEMA, max_tokens=200), session)

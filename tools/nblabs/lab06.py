@@ -1,4 +1,4 @@
-"""Lab 6 · Release: rolling updates (16), blue/green (15), canary releases (14), feature flags (21)."""
+"""Lab 6 · Release: rolling updates (21), blue/green (22), canary releases (23), feature flags (24)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "06_release"
@@ -21,7 +21,7 @@ new dispute flow behind a switch.
     code('''from deplab import checks, release
 # What: Load the course helpers: checks and release tools. Why: how a change reaches customers decides how many are hurt if it's bad.'''),
     md(f"""
-## Part A · Rolling updates {concept_tag(16)}
+## Part A · Rolling updates {concept_tag(21)}
 
 Kubernetes replaces pods in **waves**: `maxSurge` new pods start, become ready, old ones stop. Each wave takes about
 50 s.
@@ -39,7 +39,7 @@ maxSurge 3 replaces 12 pods in **3.3 minutes**. For those minutes old and new ru
 may meet both. So version N+1 must work with N's data. A schema change is spread over three releases (**expand,
 migrate, contract**) so that any two neighbours are compatible.
 
-## Part B · Blue/green for big swaps """ + concept_tag(15) + """
+## Part B · Blue/green for big swaps """ + concept_tag(22) + """
 
 Rebuilding the search index takes 2.5 hours. Build a complete green copy next to blue, warm it, compare, then move the
 alias. Switching back is just as fast.
@@ -51,7 +51,7 @@ Recall@10 rises from 0.90 to 0.92 and p95 stays at 58 ms, but only after warm-up
 took 180 ms. Running two copies costs about $180 per switch, so blue/green is kept for swaps like this, not for every
 release.
 
-## Part C · Canary steps sized by statistics """ + concept_tag(14) + """
+## Part C · Canary steps sized by statistics """ + concept_tag(23) + """
 
 A canary sends a share of traffic to the new version and compares it with a **baseline arm** of the same size, started
 at the same time. How many requests before you can tell an error rate p1 from p2? At 95 % confidence and 80 % power:
@@ -94,7 +94,7 @@ rounds these up to 2,320 and 7,750). At 1 % of 40 req/s that takes
 the real decision is made at 10 %. v13's canary: WAIT at 1 % (360 requests), PROMOTE at 10 % and 50 %. Over a year,
 about 500 canaries ran and 4 were aborted, 1 of them falsely.
 
-## Part D · Feature flags """ + concept_tag(21) + """
+## Part D · Feature flags """ + concept_tag(24) + """
 
 The new dispute flow ships switched off and is turned on per user. A user's bucket comes from a stable hash of the
 flag and their ID, so they see the same thing every time, and a bigger percentage only adds users.

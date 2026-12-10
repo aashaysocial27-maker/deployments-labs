@@ -1,5 +1,5 @@
-"""Step 2 · Automate: CI/CD (3), GitHub Actions (4), dependency scanning (27), image scanning (26),
-prompt versioning (12), eval gates in CI (5)."""
+"""Step 2 · Automate: CI/CD (5), GitHub Actions (6), dependency scanning (7), image scanning (8),
+prompt versioning (9), eval gates in CI (10)."""
 from __future__ import annotations
 
 import hashlib
@@ -11,7 +11,7 @@ from llmlab import providers
 
 from . import world
 
-# ------------------------------------------------------------------ 3 · CI/CD: the critical path and flaky tests
+# ------------------------------------------------------------------ 5 · CI/CD: the critical path and flaky tests
 PIPELINE = {  # stage: (minutes, depends on)
     "lint + unit": (1.5, []),
     "build": (1.5, ["lint + unit"]),
@@ -52,7 +52,7 @@ def dora(deploys_week: float = 12, change_failure_rate: float = 0.04) -> dict:
 
 LEAD_TIME = [("review wait", 126), ("CI", 9), ("canary", 75)]
 
-# ------------------------------------------------------------------ 4 · GitHub Actions: runners and OIDC
+# ------------------------------------------------------------------ 6 · GitHub Actions: runners and OIDC
 def runner_load(jobs_per_10_min: float = 12, job_minutes: float = 4, runner_minutes_month: int = 5_000,
                 price_per_min: float = 0.008) -> dict:
     return {"busy runners at peak": round(jobs_per_10_min / 10 * job_minutes, 1),
@@ -65,7 +65,7 @@ def trust_policy(sub: str) -> str:
     return "assume role" if sub == "repo:examplebank/helpdesk:environment:production" else "refused"
 
 
-# ------------------------------------------------------------------ 27 · Dependency scanning: from 60 to 1
+# ------------------------------------------------------------------ 7 · Dependency scanning: from 60 to 1
 FUNNEL = [("raw advisories", 60), ("with a fixed version", 42), ("CVSS ≥ 7", 18), ("reachable from our code", 5),
           ("exploited (KEV) or EPSS > 0.1", 1)]
 
@@ -121,7 +121,7 @@ IMAGES = {
                                       "provenance_repo": "https://github.com/examplebank/helpdesk"},
 }
 
-# ------------------------------------------------------------------ 12 · Prompt versioning: content-addressed bundles
+# ------------------------------------------------------------------ 9 · Prompt versioning: content-addressed bundles
 def bundle(template: str, model_id: str = "claude-haiku", tools: tuple = ("find_transactions", "create_dispute"),
            params: dict | None = None) -> dict:
     return {"template": template, "model_id": model_id, "tools": list(tools),
@@ -167,7 +167,7 @@ def prompt_traffic(prompts: int = 9, pods: int = 24, lookups_per_min: int = 2, r
             "prompt rollback takes (s)": cache_ttl_s + in_flight_s}
 
 
-# ------------------------------------------------------------------ 5 · Eval gates: paired, with critical cases
+# ------------------------------------------------------------------ 10 · Eval gates: paired, with critical cases
 def mcnemar_p(b: int, c: int) -> float:
     """One-sided exact McNemar: if the change were harmless, regressions b of the b + c changed cases would be a fair
     coin. Chance of b or more."""
@@ -191,7 +191,7 @@ PAIRED = {"v13-draft": {"both pass": 160, "regressed (b)": 12, "improved (c)": 6
 
 SUITES = [("smoke", 200, "1", "$4", "3 min", "every prompt or model PR"),
           ("full", 2_400, "3 seeds", "$140", "25 min", "nightly and before releases"),
-          ("online", "300 a step", "live", "$1.50", "during the canary", "each canary step (14)")]
+          ("online", "300 a step", "live", "$1.50", "during the canary", "each canary step (23)")]
 
 
 def kappa(table=((221, 9), (11, 59))) -> float:

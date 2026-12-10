@@ -1,5 +1,5 @@
-"""Step 3 · Budget & cache: token budgets (SD 5), context window management (SD 6), prefix caching (SD 18),
-semantic caching (SD 17) and single-flight locks (SD 20).
+"""Step 3 · Budget & cache: token budgets (SD 7), context window management (SD 8), prefix caching (SD 9),
+semantic caching (SD 10) and single-flight locks (SD 11).
 
     from sdlab import budget
     budget.assemble("summary")                 # Asha's prompt, part by part, against the 8,000-token budget
@@ -73,7 +73,7 @@ def tenant_day(per_day_tokens: float, quota: float) -> dict:
     return {"used": f"{share:.0%}", "action": action}
 
 
-# ------------------------------------------------------------------ SD 18 · prefix caching
+# ------------------------------------------------------------------ SD 9 · prefix caching
 def prefix_order(per_day: int = 250_000) -> list[dict]:
     """The same 4,840 tokens in two orders. The cache only reuses an identical start of the prompt."""
     rows = []
@@ -118,7 +118,7 @@ def real_prefix_demo(model: str = "haiku", session=None) -> list[dict]:
     return rows
 
 
-# ------------------------------------------------------------------ SD 17 · semantic caching
+# ------------------------------------------------------------------ SD 10 · semantic caching
 # (question, answer group). Same group = same answer. Near misses share words but not the answer.
 QUESTIONS = [
     ("When does the Andheri branch open?", "andheri-open"), ("Andheri branch timings?", "andheri-open"),
@@ -198,7 +198,7 @@ def threshold_sweep(thresholds=(0.7, 0.8, 0.85, 0.9, 0.95, 0.99), model: str | N
     return [{"names must match": guard} | {k: v for k, v in c.evaluate(t).items() if k != "rows"} for t in thresholds]
 
 
-# ------------------------------------------------------------------ SD 20 · single-flight
+# ------------------------------------------------------------------ SD 11 · single-flight
 def single_flight(n: int = 300, window: float = 1.0, answer_s: float = 2.0, lock: bool = True) -> dict:
     """n identical questions arrive within `window` seconds. Without a lock, each is a model call; with one, the
     first makes the call and the rest wait for it (and share the answer)."""

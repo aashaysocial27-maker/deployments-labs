@@ -1,14 +1,14 @@
 """The 27 AI System Design concepts, the 7 steps (one lab each), the 6 chains, and the links back to the earlier
 tracks.
 
-Numbers follow the AI System Design decks (Beginners, Intermediate, Advanced). "SD 18" is concept 18 of this track;
-"LLM 10" and "RAG 13" are concepts of the LLM Concepts and RAG Concepts tracks.
+Numbers follow the AI System Design decks (Beginners, Intermediate, Advanced). "SD 9" is concept 9 of this track;
+"LLM 17" and "RAG 17" are concepts of the LLM Concepts and RAG Concepts tracks.
 
 The rule for links: a lab names only the earlier concepts it actually uses, in one line each, with a link to the lab
 that teaches them. It never re-teaches them.
 
     from sdlab import concepts
-    concepts.back_box(18)          # markdown: the earlier concepts SD 18 uses, one line each, linked
+    concepts.back_box(9)          # markdown: the earlier concepts SD 9 uses, one line each, linked
 """
 from __future__ import annotations
 
@@ -21,58 +21,58 @@ TRACK = "SD"
 
 # id: (name, step, one line, as in the decks)
 CONCEPTS: dict[int, tuple[str, int, str]] = {
-    1: ("Load balancing", 1, "Spread requests over many servers so none is overloaded."),
-    2: ("Model routing", 2, "Send each request to the cheapest model that can handle it well."),
-    3: ("Streaming responses", 5, "Show the answer word by word as it is written."),
-    4: ("Time to first token", 5, "How long until the first words appear: the wait users actually feel."),
-    5: ("Token budgets", 3, "Set a limit on how many tokens each request and tenant may use."),
-    6: ("Context window management", 3, "Decide what goes into the model's limited working memory."),
-    7: ("Provider rate limits", 6, "Providers cap how much you can send them per minute."),
-    8: ("Timeouts", 6, "Decide how long to wait before giving up."),
-    9: ("Circuit breakers", 6, "Stop calling a service that keeps failing, and test it again later."),
-    10: ("Async job pipelines", 7, "Put work that can wait into a queue and do it in the background."),
-    11: ("Multi-tenant design", 1, "Many customers or apps share one platform, safely and fairly."),
-    12: ("RAG vs fine-tuning", 2, "Give the model your knowledge by looking it up, or by training it in."),
-    13: ("Cost optimization", 7, "Lower the cost per answer without making answers worse."),
-    14: ("CDNs", 1, "Serve the parts that never change from servers close to the user."),
-    15: ("Model fallbacks", 6, "Have a plan B (and C) when a model is unavailable."),
-    16: ("LLM gateways (LiteLLM)", 2, "One front door for every model, with the rules in one place."),
-    17: ("Semantic caching", 3, "Answer repeated questions from memory, even when the words differ."),
-    18: ("Prefix caching", 3, "Reuse the work already done on the same start of a prompt."),
-    19: ("Load shedding", 6, "When overloaded, drop the least important work first."),
-    20: ("Single-flight locks", 3, "When many identical requests arrive at once, make only one model call."),
-    21: ("Throughput vs latency", 4, "Serve many users per second, or each user fast: you trade one for the other."),
-    22: ("Inference serving with vLLM", 4, "An engine that runs open models on your own GPUs, efficiently."),
-    23: ("Continuous batching", 4, "Let requests join and leave the GPU's batch at every step."),
-    24: ("PagedAttention", 4, "Store each conversation's working memory in small pages, with no waste."),
-    25: ("Speculative decoding", 4, "A small model guesses ahead; the big model checks several words at once."),
+    1: ("CDNs", 1, "Serve the parts that never change from servers close to the user."),
+    2: ("Load balancing", 1, "Spread requests over many servers so none is overloaded."),
+    3: ("Multi-tenant design", 1, "Many customers or apps share one platform, safely and fairly."),
+    4: ("LLM gateways (LiteLLM)", 2, "One front door for every model, with the rules in one place."),
+    5: ("Model routing", 2, "Send each request to the cheapest model that can handle it well."),
+    6: ("RAG vs fine-tuning", 2, "Give the model your knowledge by looking it up, or by training it in."),
+    7: ("Token budgets", 3, "Set a limit on how many tokens each request and tenant may use."),
+    8: ("Context window management", 3, "Decide what goes into the model's limited working memory."),
+    9: ("Prefix caching", 3, "Reuse the work already done on the same start of a prompt."),
+    10: ("Semantic caching", 3, "Answer repeated questions from memory, even when the words differ."),
+    11: ("Single-flight locks", 3, "When many identical requests arrive at once, make only one model call."),
+    12: ("Throughput vs latency", 4, "Serve many users per second, or each user fast: you trade one for the other."),
+    13: ("Inference serving with vLLM", 4, "An engine that runs open models on your own GPUs, efficiently."),
+    14: ("Continuous batching", 4, "Let requests join and leave the GPU's batch at every step."),
+    15: ("PagedAttention", 4, "Store each conversation's working memory in small pages, with no waste."),
+    16: ("Speculative decoding", 4, "A small model guesses ahead; the big model checks several words at once."),
+    17: ("Streaming responses", 5, "Show the answer word by word as it is written."),
+    18: ("Time to first token", 5, "How long until the first words appear: the wait users actually feel."),
+    19: ("Provider rate limits", 6, "Providers cap how much you can send them per minute."),
+    20: ("Timeouts", 6, "Decide how long to wait before giving up."),
+    21: ("Circuit breakers", 6, "Stop calling a service that keeps failing, and test it again later."),
+    22: ("Model fallbacks", 6, "Have a plan B (and C) when a model is unavailable."),
+    23: ("Load shedding", 6, "When overloaded, drop the least important work first."),
+    24: ("Async job pipelines", 7, "Put work that can wait into a queue and do it in the background."),
+    25: ("Batch inference", 7, "Send many requests together to run later, at a lower price."),
     26: ("GPU vs API cost", 7, "Rent a model per token, or run it yourself on GPUs paid by the hour."),
-    27: ("Batch inference", 7, "Send many requests together to run later, at a lower price."),
+    27: ("Cost optimization", 7, "Lower the cost per answer without making answers worse."),
 }
 
 # lab: (title, the question it answers, concept ids in deck order, notebook name)
 LABS: dict[int, tuple[str, str, list[int], str]] = {
-    1: ("Arrive", "How does the request reach a healthy server, fast, and for the right tenant?", [14, 1, 11],
+    1: ("Arrive", "How does the request reach a healthy server, fast, and for the right tenant?", [1, 2, 3],
         "01_arrive"),
-    2: ("Gateway & route", "Which model should answer, and how does it know ExampleBank's policies?", [16, 2, 12],
+    2: ("Gateway & route", "Which model should answer, and how does it know ExampleBank's policies?", [4, 5, 6],
         "02_gateway_and_route"),
-    3: ("Budget & cache", "Does it fit the budget, and can we reuse work already done?", [5, 6, 18, 17, 20],
+    3: ("Budget & cache", "Does it fit the budget, and can we reuse work already done?", [7, 8, 9, 10, 11],
         "03_budget_and_cache"),
-    4: ("Serve the model", "How does one GPU serve many conversations at once?", [21, 22, 23, 24, 25],
+    4: ("Serve the model", "How does one GPU serve many conversations at once?", [12, 13, 14, 15, 16],
         "04_serve_the_model"),
-    5: ("Stream back", "How soon does Asha see the first words?", [3, 4], "05_stream_back"),
-    6: ("Survive failure", "What if a provider is full, slow or down?", [7, 8, 9, 15, 19], "06_survive_failure"),
-    7: ("Scale & spend", "What can wait, where should models run, and what does it all cost?", [10, 27, 26, 13],
+    5: ("Stream back", "How soon does Asha see the first words?", [17, 18], "05_stream_back"),
+    6: ("Survive failure", "What if a provider is full, slow or down?", [19, 20, 21, 22, 23], "06_survive_failure"),
+    7: ("Scale & spend", "What can wait, where should models run, and what does it all cost?", [24, 25, 26, 27],
         "07_scale_and_spend"),
 }
 
 CHAINS = {
-    "Traffic": [14, 1, 16, 2, 12],
-    "Budget": [11, 5, 17, 20],
-    "Latency": [6, 18, 4, 3],
-    "Serving": [21, 22, 23, 24, 25],
-    "Resilience": [7, 8, 9, 15, 19],
-    "Cost": [10, 27, 26, 13],
+    "Traffic": [1, 2, 4, 5, 6],
+    "Budget": [3, 7, 10, 11],
+    "Latency": [8, 9, 18, 17],
+    "Serving": [12, 13, 14, 15, 16],
+    "Resilience": [19, 20, 21, 22, 23],
+    "Cost": [24, 25, 26, 27],
 }
 CHAIN_LINES = {
     "Traffic": "How a request finds its way to the right model.",
@@ -87,37 +87,37 @@ LAB_COLOURS = {1: "#0f766e", 2: "#2563eb", 3: "#7c3aed", 4: "#c026d3", 5: "#dc26
 # SD concept -> [(track, earlier concept id, how this concept uses it)]. Only the earlier concepts each one really
 # uses. Concepts with no entry are new in this track (CDNs, load balancing, single-flight, load shedding...).
 BACK: dict[int, list[tuple[str, int, str]]] = {
-    11: [("RAG", 8, "the tenant is one more metadata filter: retail requests only search retail documents")],
-    16: [("LLM", 22, "the course's own `providers.run` is a small gateway: one call, any provider, the key "
+    3: [("RAG", 15, "the tenant is one more metadata filter: retail requests only search retail documents")],
+    4: [("LLM", 4, "the course's own `providers.run` is a small gateway: one call, any provider, the key "
                      "picked for you")],
-    2: [("LLM", 16, "routing is model selection done per request: the cheapest model that passes, every time"),
-        ("LLM", 19, "only the hardest few percent need a reasoning model")],
-    12: [("RAG", 1, "RAG keeps knowledge current: a changed policy is re-indexed, not re-trained"),
-         ("LLM", 23, "fine-tuning (LoRA) teaches style and habits, not this month's fee table")],
-    5: [("LLM", 13, "a budget is checked before the call, so tokens are estimated first"),
-        ("LLM", 12, "every token in the budget has a price")],
-    6: [("LLM", 4, "the window is the hard limit; management decides what earns a place in it"),
-        ("RAG", 19, "send the section that answers, not the whole document")],
-    18: [("LLM", 10, "the same prompt caching, now worth thousands of dollars a day at a million requests"),
-         ("LLM", 11, "the cache only works if the stable part comes first")],
-    17: [("RAG", 4, "a semantic cache looks questions up by meaning, with the same embeddings"),
-         ("RAG", 5, "a hit is a cosine similarity above a threshold")],
-    21: [("LLM", 2, "the model writes one token per step, so every step serves the whole batch")],
-    22: [("LLM", 21, "you can only serve a model yourself if its weights are open"),
-         ("LLM", 25, "quantized weights leave more GPU memory for conversations")],
-    23: [("LLM", 17, "each conversation in the batch keeps its own KV cache between steps")],
-    24: [("LLM", 17, "the KV cache is the memory PagedAttention stores in pages")],
-    25: [("LLM", 26, "a small draft model, like a distilled student, guesses for the big one")],
-    3: [("LLM", 2, "tokens come out one at a time anyway: streaming just shows them as they come")],
-    4: [("LLM", 10, "a cached prefix is read faster, so the first token comes sooner"),
-        ("RAG", 11, "every search step before the model (rerank, rewrite) adds to the wait")],
-    7: [("LLM", 12, "limits are counted in tokens per minute, the same tokens you pay for")],
-    15: [("LLM", 16, "plan B must also pass your test set: a fallback is a second model choice")],
-    10: [("RAG", 18, "indexing jobs like writing 30,000 contextual prefixes already ran in the background")],
-    27: [("LLM", 12, "batch prices are about half the normal token price")],
-    26: [("LLM", 21, "running it yourself needs an open model"),
-         ("LLM", 25, "a quantized model fits on fewer, cheaper GPUs")],
-    13: [("LLM", 12, "cost per answer is tokens times price"),
+    5: [("LLM", 1, "routing is model selection done per request: the cheapest model that passes, every time"),
+        ("LLM", 3, "only the hardest few percent need a reasoning model")],
+    6: [("RAG", 1, "RAG keeps knowledge current: a changed policy is re-indexed, not re-trained"),
+         ("LLM", 24, "fine-tuning (LoRA) teaches style and habits, not this month's fee table")],
+    7: [("LLM", 11, "a budget is checked before the call, so tokens are estimated first"),
+        ("LLM", 13, "every token in the budget has a price")],
+    8: [("LLM", 12, "the window is the hard limit; management decides what earns a place in it"),
+        ("RAG", 4, "send the section that answers, not the whole document")],
+    9: [("LLM", 17, "the same prompt caching, now worth thousands of dollars a day at a million requests"),
+         ("LLM", 18, "the cache only works if the stable part comes first")],
+    10: [("RAG", 6, "a semantic cache looks questions up by meaning, with the same embeddings"),
+         ("RAG", 7, "a hit is a cosine similarity above a threshold")],
+    12: [("LLM", 14, "the model writes one token per step, so every step serves the whole batch")],
+    13: [("LLM", 5, "you can only serve a model yourself if its weights are open"),
+         ("LLM", 23, "quantized weights leave more GPU memory for conversations")],
+    14: [("LLM", 16, "each conversation in the batch keeps its own KV cache between steps")],
+    15: [("LLM", 16, "the KV cache is the memory PagedAttention stores in pages")],
+    16: [("LLM", 26, "a small draft model, like a distilled student, guesses for the big one")],
+    17: [("LLM", 14, "tokens come out one at a time anyway: streaming just shows them as they come")],
+    18: [("LLM", 17, "a cached prefix is read faster, so the first token comes sooner"),
+        ("RAG", 16, "every search step before the model (rerank, rewrite) adds to the wait")],
+    19: [("LLM", 13, "limits are counted in tokens per minute, the same tokens you pay for")],
+    22: [("LLM", 1, "plan B must also pass your test set: a fallback is a second model choice")],
+    24: [("RAG", 5, "indexing jobs like writing 30,000 contextual prefixes already ran in the background")],
+    25: [("LLM", 13, "batch prices are about half the normal token price")],
+    26: [("LLM", 5, "running it yourself needs an open model"),
+         ("LLM", 23, "a quantized model fits on fewer, cheaper GPUs")],
+    27: [("LLM", 13, "cost per answer is tokens times price"),
          ("RAG", 3, "smaller, better chunks are fewer tokens on every answer")],
 }
 
@@ -166,7 +166,7 @@ def back_box(*ids: int, heading: str = "⬅ From earlier tracks") -> str:
 
 
 def chip(track: str, cid: int) -> str:
-    """A small inline mark, e.g. next to a number in the playground: 'LLM 10'."""
+    """A small inline mark, e.g. next to a number in the playground: 'LLM 17'."""
     e = earlier(track, cid)
     return (f'<a href="{e["url"]}" target="_blank" title="{html.escape(e["label"] + ": " + e["line"])}" '
             f'style="font:600 11px system-ui;padding:1px 6px;border-radius:8px;background:#eef2ff;color:#3730a3;'

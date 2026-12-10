@@ -1,5 +1,5 @@
-"""Step 6 · Survive failure: provider rate limits (SD 7), timeouts (SD 8), circuit breakers (SD 9), model
-fallbacks (SD 15) and load shedding (SD 19). The heavy lifting is in sdlab.traffic; this module asks it one
+"""Step 6 · Survive failure: provider rate limits (SD 19), timeouts (SD 20), circuit breakers (SD 21), model
+fallbacks (SD 22) and load shedding (SD 23). The heavy lifting is in sdlab.traffic; this module asks it one
 question per concept.
 
     from sdlab import resilience
@@ -38,11 +38,11 @@ NO_NETS = replace(traffic.DESIGNED, name="no safety nets", deployments=1, timeou
                   breaker=False, shedding=False, in_house=False)
 LADDER = [
     ("1 · Labs 1-5, no safety nets: one deployment, wait 30 s", NO_NETS),
-    ("2 · + spread over 5 deployments (SD 7)", replace(NO_NETS, deployments=5)),
-    ("3 · + give up after 3 s (SD 8)", replace(NO_NETS, deployments=5, timeout=3.0)),
-    ("4 · + fall back to Provider B (SD 15)", replace(NO_NETS, deployments=5, timeout=3.0, fallback=True)),
-    ("5 · + circuit breaker (SD 9)", replace(NO_NETS, deployments=5, timeout=3.0, fallback=True, breaker=True)),
-    ("6 · + load shedding (SD 19)", replace(NO_NETS, deployments=5, timeout=3.0, fallback=True, breaker=True,
+    ("2 · + spread over 5 deployments (SD 19)", replace(NO_NETS, deployments=5)),
+    ("3 · + give up after 3 s (SD 20)", replace(NO_NETS, deployments=5, timeout=3.0)),
+    ("4 · + fall back to Provider B (SD 22)", replace(NO_NETS, deployments=5, timeout=3.0, fallback=True)),
+    ("5 · + circuit breaker (SD 21)", replace(NO_NETS, deployments=5, timeout=3.0, fallback=True, breaker=True)),
+    ("6 · + load shedding (SD 23)", replace(NO_NETS, deployments=5, timeout=3.0, fallback=True, breaker=True,
                                            shedding=True)),
 ]
 

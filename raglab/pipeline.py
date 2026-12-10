@@ -107,7 +107,7 @@ class Pipeline:
         return hits, qi
 
     def context(self, hits) -> list[C.Chunk]:
-        """What the model reads: the chunks found, or their parents (parent-child, concept 19)."""
+        """What the model reads: the chunks found, or their parents (parent-child, concept 4)."""
         found = [h.chunk for h in hits]
         return C.expand(found, self.parents) if self.cfg.chunking == "parent-child" else found
 
@@ -129,7 +129,7 @@ class Pipeline:
         return measure.run(self.search_item, k or self.cfg.k, items)
 
     def context_tokens(self, items=None) -> float:
-        """Average tokens of retrieved text the model reads per question (LLM 12: what you pay for)."""
+        """Average tokens of retrieved text the model reads per question (LLM 13: what you pay for)."""
         items = items or measure.GOLDEN
         tot = 0
         for it in items:

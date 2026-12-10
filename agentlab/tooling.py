@@ -1,5 +1,5 @@
-"""Step 2 · Use tools: tool calling (Agents 1), tool design (3), tool call validation (30), fallback for bad model
-output (8) and tool execution workflows (2).
+"""Step 2 · Use tools: tool calling (Agents 3), tool design (4), tool call validation (5), fallback for bad model
+output (6) and tool execution workflows (7).
 
     from agentlab import tooling
     tooling.validate("create_dispute", {...})          # schema, authz, business rules, idempotency key
@@ -16,7 +16,7 @@ import jsonschema
 
 from . import world
 
-# ------------------------------------------------------------------ Agents 1 · tool calling
+# ------------------------------------------------------------------ Agents 3 · tool calling
 EXAMPLE_TOOL_USE = {   # what the model sends back instead of text: the shape of a Claude API tool_use block
     "type": "tool_use", "id": "toolu_01", "name": "find_debits",
     "input": {"customer_id": "CUST-2231", "biller": "PowerCo", "days": 7}}
@@ -35,7 +35,7 @@ def one_call(name: str = "find_debits", args: dict | None = None) -> dict:
                                        "is_error": not out["ok"]}}
 
 
-# ------------------------------------------------------------------ Agents 3 · tool design
+# ------------------------------------------------------------------ Agents 4 · tool design
 BAD_TOOLS = {   # the same five tools, badly designed: vague names, vague descriptions, wide inputs
     "lookup": "Looks things up.",
     "do_action": "Does an action on the account. Pass what you need in params.",
@@ -90,7 +90,7 @@ def design_trace(tools: dict = BAD_TOOLS) -> list[dict]:
             for s, w in STEPS]
 
 
-# ------------------------------------------------------------------ Agents 30 · tool call validation
+# ------------------------------------------------------------------ Agents 5 · tool call validation
 def validate(name: str, args: dict, session_customer: str = world.CUSTOMER, debits=world.DEBITS) -> list[dict]:
     """Four checks before a tool runs: schema, authorisation, business rules, idempotency key."""
     checks = []
@@ -117,7 +117,7 @@ def validate(name: str, args: dict, session_customer: str = world.CUSTOMER, debi
             rule_ok, why = False, (f"{tid} is the first payment; a duplicate dispute must name the later one"
                                    f" ({dup['transaction_id'] if dup else 'none found'})")
         elif debit["amount"] > world.APPROVAL_LIMIT:
-            rule_ok, why = False, f"above ₹{world.APPROVAL_LIMIT:,}: a person must approve first (Agents 15)"
+            rule_ok, why = False, f"above ₹{world.APPROVAL_LIMIT:,}: a person must approve first (Agents 42)"
         else:
             rule_ok, why = True, "the later of two identical payments, under the approval limit"
     elif name == "send_sms":
@@ -161,7 +161,7 @@ def validation_table(attempts=ATTEMPTS) -> list[dict]:
     return rows
 
 
-# ------------------------------------------------------------------ Agents 8 · fallback for bad model output
+# ------------------------------------------------------------------ Agents 6 · fallback for bad model output
 SCHEMA = {"type": "object", "properties": {"reply": {"type": "string", "minLength": 10},
                                            "cites": {"type": "array", "items": {"type": "string"}}},
           "required": ["reply", "cites"]}
@@ -215,7 +215,7 @@ def repair_ladder() -> list[dict]:
     return [repair(t, k) for k, t in BAD_OUTPUTS]
 
 
-# ------------------------------------------------------------------ Agents 2 · tool execution workflows
+# ------------------------------------------------------------------ Agents 7 · tool execution workflows
 def backoff(attempt: int, base: float = 0.5, cap: float = 4.0, rng: random.Random | None = None) -> float:
     """Full jitter: wait a random time in [0, min(cap, base × 2^attempt)]."""
     rng = rng or random.Random(attempt)

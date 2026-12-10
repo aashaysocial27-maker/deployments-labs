@@ -1,4 +1,4 @@
-"""Step 4 · Cloud: infrastructure as code (9), high availability (7), serverless (8)."""
+"""Step 4 · Cloud: infrastructure as code (15), high availability (16), serverless (17)."""
 from __future__ import annotations
 
 import math
@@ -61,7 +61,7 @@ def availability(fallback: bool = False) -> dict:
             "LLM's share (min)": round((1 - llm) * 43_200), "Postgres's share (min)": round(0.0005 * 43_200)}
 
 
-# ------------------------------------------------------------------ 8 · Serverless: concurrency and idempotency
+# ------------------------------------------------------------------ 17 · Serverless: concurrency and idempotency
 def concurrency(rate: float, seconds: float) -> float:
     """Little's law: requests in flight = arrival rate × time each takes."""
     return round(rate * seconds, 1)

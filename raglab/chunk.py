@@ -1,4 +1,4 @@
-"""Step 2 · Chunk: concepts 3 (chunking strategies), 19 (parent-child) and 18 (contextual retrieval).
+"""Step 2 · Chunk: concepts 3 (chunking strategies), 4 (parent-child) and 5 (contextual retrieval).
 
     from raglab import chunk
     chunks = chunk.make(docs, strategy="heading")               # fixed | sentence | heading
@@ -186,7 +186,7 @@ def expand(found: list[Chunk], parents: dict[str, Chunk] | None = None) -> list[
     return out
 
 
-# ----------------------------------------------------------------------------- concept 18
+# ----------------------------------------------------------------------------- concept 5
 def context_line(c: Chunk) -> str:
     """The offline contextual prefix: where the chunk comes from, written by a rule, not a model."""
     where = f", {c.section}" if c.section else ""
@@ -200,10 +200,10 @@ CONTEXT_PROMPT = ("Here is a document:\n<document>\n{doc}\n</document>\nHere is 
 
 def add_context(chunks: list[Chunk], docs: list[Doc], model: str | None = None, session: dict | None = None,
                 limit: int | None = None) -> list[Chunk]:
-    """Concept 18: put a line of context in front of each chunk before it is indexed.
+    """Concept 5: put a line of context in front of each chunk before it is indexed.
 
     With model=None, the prefix is a rule-made line (document, title, section). With a model, the model writes it
-    from the whole document; the document goes first and is cached (LLM concept 10), so only the first chunk of
+    from the whole document; the document goes first and is cached (LLM concept 17), so only the first chunk of
     each document pays full price for it. `limit` caps how many chunks call the model (the rest get the rule)."""
     by_doc = {d.key: d for d in docs}
     out = []
@@ -223,7 +223,7 @@ def add_context(chunks: list[Chunk], docs: list[Doc], model: str | None = None, 
 
 def context_cost(chunks: list[Chunk], docs: list[Doc], model: str = "haiku", cached: bool = True,
                  scale_to: int | None = None) -> dict:
-    """What writing a prefix for every chunk costs, with and without caching the document (LLM 10, 12)."""
+    """What writing a prefix for every chunk costs, with and without caching the document (LLM 17, 13)."""
     from llmlab import models
     card = models.get(model)
     by_doc = {d.key: tokens.estimate(d.text) for d in docs}

@@ -1,5 +1,5 @@
-"""Step 4 · Serve the model: throughput vs latency (SD 21), vLLM (SD 22), continuous batching (SD 23),
-PagedAttention (SD 24) and speculative decoding (SD 25).
+"""Step 4 · Serve the model: throughput vs latency (SD 12), vLLM (SD 13), continuous batching (SD 14),
+PagedAttention (SD 15) and speculative decoding (SD 16).
 
 A small model of one GPU running HelpDesk's 8B triage model, in plain Python and numpy, so it runs anywhere. The
 numbers are the decks' illustrative ones: 80 tokens a second for one conversation alone; 50 each, 1,600 in total,
@@ -86,9 +86,9 @@ def batching(mode: str = "continuous", max_batch: int = 32, n: int = 400, per_se
             "GPU tokens/s": round(tokens_made / t), "finished in (s)": round(t, 1)}
 
 
-# ------------------------------------------------------------------ SD 24 · PagedAttention
+# ------------------------------------------------------------------ SD 15 · PagedAttention
 def kv_bytes_per_token(layers: int = 32, kv_heads: int = 8, head_dim: int = 128, bytes_per: int = 2) -> int:
-    """LLM 17's KV cache: a key and a value per layer, per KV head, for every token kept."""
+    """LLM 16's KV cache: a key and a value per layer, per KV head, for every token kept."""
     return 2 * layers * kv_heads * head_dim * bytes_per
 
 
@@ -112,7 +112,7 @@ def kv_memory(kv_gb: float = 22, max_tokens: int = 4608, page: int = 16, n: int 
             "paged: conversations": paged, "paged: memory wasted": f"{1 - used / avg_pages:.1%}"}
 
 
-# ------------------------------------------------------------------ SD 25 · speculative decoding
+# ------------------------------------------------------------------ SD 16 · speculative decoding
 def accepted_per_step(alpha: float, k: int) -> float:
     """Expected tokens per big-model step when the draft guesses k and each is right with probability alpha
     (stopping at the first wrong one; the big model always adds one of its own)."""

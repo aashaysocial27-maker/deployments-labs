@@ -1,5 +1,5 @@
-"""Lab 2 · Automate: CI/CD (3), GitHub Actions (4), dependency scanning (27), image scanning (26),
-prompt versioning (12), eval gates in CI (5)."""
+"""Lab 2 · Automate: CI/CD (5), GitHub Actions (6), dependency scanning (7), image scanning (8),
+prompt versioning (9), eval gates in CI (10)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "02_automate"
@@ -22,7 +22,7 @@ signatures, and an eval gate that knows the difference between "3 days" and "wit
     code('''from deplab import automate, checks, world
 # What: Load the course helpers: automation tools, checks and the bank's pretend world. Why: an automated pipeline ships every change the same, safe way.'''),
     md(f"""
-## Part A · The pipeline and its critical path {concept_tag(3, 4)}
+## Part A · The pipeline and its critical path {concept_tag(5, 6)}
 
 Stages that don't depend on each other run in parallel. The pipeline takes as long as its longest chain: the
 **critical path**.
@@ -78,7 +78,7 @@ Deploy jobs get **short-lived cloud credentials through OIDC**: the cloud role t
 jobs from this repository, so no long-lived key is stored anywhere.
 """),
     md(f"""
-## Part B · 60 advisories, 1 that matters {concept_tag(27)}
+## Part B · 60 advisories, 1 that matters {concept_tag(7)}
 
 The dependency scanner reports 60 advisories. Triage everything and Neha's team spends 15 hours a month. Rank by
 **exploitation** (is it in CISA's KEV list? what's its EPSS score?) and **reachability** (does our code call it?):
@@ -96,7 +96,7 @@ finding with an expiry date:
     code('''print(automate.priority(automate.FINDINGS[3], vex={"CVE-2021-33503"}))
 # What: Print a finding's priority once marked "not affected" (VEX). Why: documented exceptions stop the same alert recurring.'''),
     md(f"""
-## Part C · Images signed, scanned and admitted {concept_tag(26)}
+## Part C · Images signed, scanned and admitted {concept_tag(8)}
 
 CI signs each image (keyless, tied to the workflow) and attaches **SLSA provenance**: which repo, commit and workflow
 built it. The cluster's admission policy checks both before a pod may start.
@@ -111,7 +111,7 @@ The laptop build and the `:latest` tag are refused. New CVEs appear after releas
 rollback target (47 digests) is rescanned nightly, in about 16 minutes.
 """),
     md(f"""
-## Part D · A prompt version is a hash {concept_tag(12)}
+## Part D · A prompt version is a hash {concept_tag(9)}
 
 A prompt "version" is the template **plus** the model, tools and parameters it runs with. Hash all of them together:
 change any part and it's a new version. Channels (dev, canary, prod, previous) point at hashes, and prod moves only
@@ -138,7 +138,7 @@ for a 33-second rollback (30 s cache plus requests in flight). Every reply logs 
 "which prompt said that?".
 """),
     md(f"""
-## Part E · The eval gate {concept_tag(5)}
+## Part E · The eval gate {concept_tag(10)}
 
 First, ask Asha's question with each prompt. Offline you get the recorded answers; with a Claude key, set `MODEL`
 to `"haiku"` (or `"sonnet"`) and a real model answers.

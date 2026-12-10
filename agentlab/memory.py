@@ -1,8 +1,8 @@
-"""Steps 6 and 7 · Recall and Remember: long-term memory (Agents 19), cold start (41), retrieval (22), time-aware
-memory (39), history search (40); explicit memory (38), extraction (20), validation (42), conflicts (21), async
-writes (37) and consolidation (36).
+"""Steps 6 and 7 · Recall and Remember: long-term memory (Agents 23), cold start (24), retrieval (25), time-aware
+memory (26), history search (27); explicit memory (28), extraction (29), validation (30), conflicts (31), async
+writes (32) and consolidation (33).
 
-Memories live in a list here; in production they're rows in Postgres with pgvector (RAG 7), one user per query.
+Memories live in a list here; in production they're rows in Postgres with pgvector (RAG 10), one user per query.
 Relevance uses the RAG track's offline "toy meaning" embeddings, so it runs free.
 
     from agentlab import memory
@@ -66,7 +66,7 @@ def _d(s: str) -> date:
     return date.fromisoformat(s)
 
 
-# ------------------------------------------------------------------ Agents 22 · retrieval
+# ------------------------------------------------------------------ Agents 25 · retrieval
 def freshness(age_days: float, half_life: float = HALF_LIFE) -> float:
     return 0.5 ** (age_days / half_life)
 
@@ -77,7 +77,7 @@ def score(relevance: float, age_days: float, importance: float) -> float:
 
 
 def valid(m: dict, on: date = TODAY) -> bool:
-    """Agents 39: is it still true on this date?"""
+    """Agents 26: is it still true on this date?"""
     return _d(m["valid_from"]) <= on and (m["valid_until"] is None or on <= _d(m["valid_until"])) \
         and not m.get("superseded_by")
 
@@ -135,7 +135,7 @@ def weights_compare(cases=BLEND_CASES) -> list[dict]:
     return sorted(rows, key=lambda x: x["rank by blend"])
 
 
-# ------------------------------------------------------------------ Agents 39 · time-aware memory
+# ------------------------------------------------------------------ Agents 26 · time-aware memory
 def time_aware_demo(task: str = "Which city should we send the new card to?") -> list[dict]:
     out = []
     for aware in (False, True):
@@ -145,7 +145,7 @@ def time_aware_demo(task: str = "Which city should we send the new card to?") ->
     return out
 
 
-# ------------------------------------------------------------------ Agents 41 · cold start
+# ------------------------------------------------------------------ Agents 24 · cold start
 DEFAULTS = [   # layered defaults when the agent knows nothing about a user yet
     {"layer": "bank-wide", "default": "updates by SMS (most customers prefer it); English replies"},
     {"layer": "segment (new retail customer)", "default": "explain each step; link to the app's dispute "
@@ -161,7 +161,7 @@ def cold_start(task: str) -> dict:
             "asks at the end": DEFAULTS[3]["default"]}
 
 
-# ------------------------------------------------------------------ Agents 40 · conversation history search
+# ------------------------------------------------------------------ Agents 27 · conversation history search
 HISTORY = [   # past conversations, by id and date
     ("C-101", "2026-03-12", "MetroGas took my gas bill twice, please fix. ... Dispute DR-3120 opened ... refunded "
                             "in 4 working days, SMS sent."),
@@ -326,7 +326,7 @@ def remember_today() -> dict:
             "rows": len(s.rows)}
 
 
-# ------------------------------------------------------------------ Agents 37 · async memory writes
+# ------------------------------------------------------------------ Agents 32 · async memory writes
 def erlang_c(arrivals: float, service_s: float, workers: int) -> float:
     """Probability a job waits (M/M/c queue)."""
     a = arrivals * service_s
@@ -372,7 +372,7 @@ def race(lock: bool) -> dict:
     return {"per-user lock": "on" if lock else "off", "rows for the new phone": len(current)}
 
 
-# ------------------------------------------------------------------ Agents 36 · consolidation
+# ------------------------------------------------------------------ Agents 33 · consolidation
 def consolidate(rows=None, on: date = TODAY, fade_after_days: int = 365, fade_below: float = 0.3) -> dict:
     """Nightly: expire what stopped being true, fade old unimportant events, merge duplicates per attribute."""
     rows = [dict(m) for m in (MEMORIES if rows is None else rows)]

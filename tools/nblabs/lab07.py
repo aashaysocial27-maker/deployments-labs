@@ -1,4 +1,4 @@
-"""Lab 7 · Operate: health checks (10), alerts and dashboards (11), rollbacks (13)."""
+"""Lab 7 · Operate: health checks (25), alerts and dashboards (26), rollbacks (27)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "07_operate"
@@ -21,7 +21,7 @@ possible.
     code('''from deplab import checks, operate
 # What: Load the course helpers: checks and operations tools. Why: once live, the service must be watched and fixed fast.'''),
     md(f"""
-## Part A · Three probes, three jobs {concept_tag(10)}
+## Part A · Three probes, three jobs {concept_tag(25)}
 
 Kubernetes asks each pod three different questions. Each detects trouble after period × failure threshold seconds.
 """),
@@ -42,7 +42,7 @@ Shared check: **all 18 pods unready, an outage**. Local check: only pod q8 is ou
 excess load with 429. Liveness checks only that the process answers; a liveness probe that checks dependencies
 restarts healthy pods in waves.
 
-## Part B · Alerts on the error budget """ + concept_tag(11) + """
+## Part B · Alerts on the error budget """ + concept_tag(26) + """
 
 The SLO: 99.5 % of replies under 3 s, over 30 days (720 hours). The other 0.5 % is the **error budget**. The **burn
 rate** is how fast you spend it: 1× uses exactly the budget in 30 days.
@@ -81,7 +81,7 @@ from threshold alerts to burn-rate alerts took pages from 160 to 3 a month, and 
 deploy, flag, prompt and alias change is an **annotation** on the dashboards, which is how the 14:04 page pointed
 straight at the v8 promotion.
 
-## Part C · One rollback tool """ + concept_tag(13) + """
+## Part C · One rollback tool """ + concept_tag(27) + """
 
 Every kind of change has its own undo, and one tool knows them all. Some changes can't be undone; they're labelled
 before they ship.

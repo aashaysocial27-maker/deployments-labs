@@ -1,4 +1,4 @@
-"""Lab 5 · Scale: Kubernetes (17), autoscaling (18), GPU serving (19)."""
+"""Lab 5 · Scale: Kubernetes (18), autoscaling (19), GPU serving (20)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "05_scale"
@@ -20,7 +20,7 @@ of the API run, who decides, and what limits them?
     code('''from deplab import checks, scale
 # What: Load the course helpers: checks and scaling tools. Why: the service must grow for peaks and shrink to save money.'''),
     md(f"""
-## Part A · Pods, requests and nodes {concept_tag(17)}
+## Part A · Pods, requests and nodes {concept_tag(18)}
 
 **Kubernetes** places pods on nodes by their **requests** (the CPU and memory they reserve). Requests were guessed at
 0.5 vCPU; p95 use was 0.4.
@@ -32,7 +32,7 @@ print("PodDisruptionBudget minAvailable 80 % of 8 pods → pods that may move at
 A 3.9-vCPU node fits 7 pods at 0.5 and 9 at 0.4: about **22 % fewer nodes** at scale. A **PodDisruptionBudget** keeps
 enough pods up during node maintenance; Kubernetes rounds the 80 % up, so only 1 of 8 may move at a time.
 
-## Part B · How many pods? """ + concept_tag(18) + """
+## Part B · How many pods? """ + concept_tag(19) + """
 
 An LLM-backed API waits on the model, so CPU is a poor signal. Scale on **requests in flight**: rate × latency
 (Little's law again). Each pod handles 6 at once. The cap comes from the LLM provider's quota: 30 pods × 6 = 180
@@ -71,7 +71,7 @@ The peak needs **14** pods; the 3 December surge wanted **34** and was held at *
 pods would only have collected 429s from the LLM provider; the extra requests queued instead. New pods take about
 85 s to arrive (30 s metric, 15 s decision, 40 s start), so KEDA keeps headroom for load that grows during that lag.
 
-## Part C · GPUs: memory, batching, cost """ + concept_tag(19) + """
+## Part C · GPUs: memory, batching, cost """ + concept_tag(20) + """
 
 A self-hosted model's GPU holds the weights plus the **KV cache** for every conversation in progress.
 """),

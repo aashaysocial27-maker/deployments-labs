@@ -1,7 +1,7 @@
-"""Step 7 · Operate: health checks (10), alerting (11), rollback strategies (13)."""
+"""Step 7 · Operate: health checks (25), alerting (26), rollback strategies (27)."""
 from __future__ import annotations
 
-# ------------------------------------------------------------------ 10 · Health checks: three probes, three jobs
+# ------------------------------------------------------------------ 25 · Health checks: three probes, three jobs
 PROBES = {  # probe: (period s, failure threshold, what it checks, what failing does)
     "startup": (10, 30, "model and index loaded", "keeps the other probes off while the pod starts"),
     "readiness": (5, 2, "this pod can serve: local checks only", "takes the pod out of the load balancer"),
@@ -61,8 +61,8 @@ def should_page(burn_long: float, burn_short: float, threshold: float = 14.4) ->
 ALERTS = {"pages a month": "160 → 3", "precision (pages that needed a human)": "12 % → 85 %"}
 
 # ------------------------------------------------------------------ 13 · Rollback: one tool, labelled reversibility
-ROLLBACK_PATHS = [("flag", "feature flag (21)", 2), ("prompt", "prompt channel (12)", 30),
-                  ("model", "model alias (23)", 120), ("image", "image (16)", 180), ("config", "config (6)", 600)]
+ROLLBACK_PATHS = [("flag", "feature flag (24)", 2), ("prompt", "prompt channel (9)", 30),
+                  ("model", "model alias (14)", 120), ("image", "image (21)", 180), ("config", "config (3)", 600)]
 ONE_WAY = {"schema contract step", "data backfill", "sent message"}
 
 

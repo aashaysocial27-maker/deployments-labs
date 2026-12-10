@@ -1,4 +1,4 @@
-"""Step 5 · Stream back: streaming responses (SD 3) and time to first token (SD 4).
+"""Step 5 · Stream back: streaming responses (SD 17) and time to first token (SD 18).
 
     from sdlab import stream
     stream.ttft_budget()                 # Asha's 0.6 s, stage by stage
@@ -25,12 +25,12 @@ def queue_wait(utilisation: float, service: float = SERVICE_S) -> float:
 def ttft_budget(utilisation: float = 0.8, fresh: int = 1840, cached: int = 3000, network: float = 0.05,
                 gateway: float = 0.02, lookup: float = 0.15, prefill_tps: float = 15_000) -> list[dict]:
     """Asha's time to first token, stage by stage (the Advanced deck: 0.6 s at peak with Provider B)."""
-    rows = [("network (edge, TLS)", network, "SD 14, SD 1"), ("gateway: key, budget, route", gateway, "SD 16, 5, 2"),
+    rows = [("network (edge, TLS)", network, "SD 1, SD 2"), ("gateway: key, budget, route", gateway, "SD 4, 7, 5"),
             ("policy lookup (RAG)", lookup, "RAG track"),
-            ("queue at the provider", queue_wait(utilisation), "SD 21, SD 7"),
-            ("read the prompt (prefill)", fresh / prefill_tps, f"{fresh:,} fresh tokens; {cached:,} cached (SD 18)")]
+            ("queue at the provider", queue_wait(utilisation), "SD 12, SD 19"),
+            ("read the prompt (prefill)", fresh / prefill_tps, f"{fresh:,} fresh tokens; {cached:,} cached (SD 9)")]
     out = [{"stage": s, "seconds": round(v, 3), "concepts": c} for s, v, c in rows]
-    out.append({"stage": "= first token (total)", "seconds": round(sum(v for _, v, _ in rows), 2), "concepts": "SD 4"})
+    out.append({"stage": "= first token (total)", "seconds": round(sum(v for _, v, _ in rows), 2), "concepts": "SD 18"})
     return out
 
 

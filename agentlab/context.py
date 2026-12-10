@@ -1,4 +1,4 @@
-"""Step 5 · Context: context engineering (Agents 16), short-term memory (18) and context compaction (17).
+"""Step 5 · Context: context engineering (Agents 20), short-term memory (21) and context compaction (22).
 
     from agentlab import context
     context.build()                       # what the model sees on Asha's 4th turn, in order, against the budget
@@ -19,7 +19,7 @@ def _t(text: str) -> int:
     return tokens.estimate(text)
 
 
-# ------------------------------------------------------------------ Agents 16 · context engineering
+# ------------------------------------------------------------------ Agents 20 · context engineering
 def parts_for_asha(turn: int = 4) -> list[dict]:
     """Everything that could go into the window on Asha's 4th turn, with its priority (lower = keep first) and
     whether it's stable across turns (stable parts go first, so the prefix cache hits)."""
@@ -82,7 +82,7 @@ def compare_orders() -> list[dict]:
     return out
 
 
-# ------------------------------------------------------------------ Agents 18 · short-term memory
+# ------------------------------------------------------------------ Agents 21 · short-term memory
 def thread(turns: int = 6, clear_after: int | None = 3) -> list[dict]:
     """The task's working memory: every step is kept, but bulky tool results are replaced by a one-line note
     once they're `clear_after` turns old (the ids stay)."""
@@ -105,7 +105,7 @@ SHORT_TERM = {"where": "Redis, keyed by conversation id", "kept for": "24 hours"
               "not": "anything about Asha from earlier conversations: that's long-term memory (Lab 6)"}
 
 
-# ------------------------------------------------------------------ Agents 17 · context compaction
+# ------------------------------------------------------------------ Agents 22 · context compaction
 def business_task(items: int = 60) -> list[str]:
     """Sharma Traders (a Business customer) asks: 'reconcile November: find every duplicate supplier payment
     and dispute it'. Each step's notes mention ids that must survive compaction."""

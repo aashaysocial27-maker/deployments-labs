@@ -205,12 +205,12 @@ def build_ui():
 
         with gr.Tab("📦 1 · Package"):
             gr.HTML(header(1))
-            gr.Markdown(back(1, 2, 6, 20))
+            gr.Markdown(back(1, 2, 3, 4))
             with gr.Row():
                 pi = gr.Slider(50, 2_000, 180, step=10, label="Image size, MB (1)")
-                pt = gr.Slider(1, 30, 10, step=1, label="Prod model timeout, s (6): try 5")
-                pr = gr.Slider(1, 10, 3, step=1, label="Prod minimum replicas (6)")
-                pl = gr.Radio(["info", "debug"], value="info", label="Prod log level (6)")
+                pt = gr.Slider(1, 30, 10, step=1, label="Prod model timeout, s (3): try 5")
+                pr = gr.Slider(1, 10, 3, step=1, label="Prod minimum replicas (3)")
+                pl = gr.Radio(["info", "debug"], value="info", label="Prod log level (3)")
             pb = gr.Button("Check", variant="primary")
             pin = gr.Markdown()
             with gr.Row():
@@ -219,130 +219,130 @@ def build_ui():
                 pbt = gr.Dataframe(label="Build times (1)")
             with gr.Row():
                 pco = gr.Dataframe(label="One Compose stack per CI job (2)", wrap=True)
-                pla = gr.Dataframe(label="An 8B model on a laptop (20)")
-                psh = gr.Dataframe(label="Self-hosting maths (20)")
+                pla = gr.Dataframe(label="An 8B model on a laptop (4)")
+                psh = gr.Dataframe(label="Self-hosting maths (4)")
             pb.click(package_view, [pi, pt, pr, pl], [pin, pim, prg, pbt, pco, pla, psh])
 
         with gr.Tab("⚙️ 2 · Automate"):
             gr.HTML(header(2))
-            gr.Markdown(back(3, 4, 27, 26, 12, 5))
+            gr.Markdown(back(5, 6, 7, 8, 9, 10))
             with gr.Row():
-                av = gr.Radio(["v12", "v13"], value="v13", label="Prompt version (12)")
+                av = gr.Radio(["v12", "v13"], value="v13", label="Prompt version (9)")
                 am = gr.Dropdown(model_choices, value="offline", label="Who answers Asha")
             with gr.Row():
-                ab_ = gr.Slider(0, 30, 2, step=1, label="Regressed cases b (5)")
-                ac = gr.Slider(0, 30, 12, step=1, label="Improved cases c (5)")
-                acr = gr.Slider(0, 20, 0, step=1, label="Critical cases failing (5)")
+                ab_ = gr.Slider(0, 30, 2, step=1, label="Regressed cases b (10)")
+                ac = gr.Slider(0, 30, 12, step=1, label="Improved cases c (10)")
+                acr = gr.Slider(0, 20, 0, step=1, label="Critical cases failing (10)")
             with gr.Row():
-                an = gr.Slider(50, 2_000, 600, step=50, label="Tests in a run (3)")
-                ap = gr.Slider(0.0, 0.002, 0.001, step=0.0001, label="Flaky rate per test (3)")
+                an = gr.Slider(50, 2_000, 600, step=50, label="Tests in a run (5)")
+                ap = gr.Slider(0.0, 0.002, 0.001, step=0.0001, label="Flaky rate per test (5)")
             abt = gr.Button("Run the pipeline", variant="primary")
             ain = gr.Markdown()
             with gr.Row():
-                apa = gr.Dataframe(label="Pipeline and its critical path (3, 4)")
-                afu = gr.Dataframe(label="60 advisories → 1 that blocks (27)")
-            apr = gr.Dataframe(label="Priority by exploitation and reachability (27)", wrap=True)
+                apa = gr.Dataframe(label="Pipeline and its critical path (5, 6)")
+                afu = gr.Dataframe(label="60 advisories → 1 that blocks (7)")
+            apr = gr.Dataframe(label="Priority by exploitation and reachability (7)", wrap=True)
             with gr.Row():
-                aad = gr.Dataframe(label="Admission: signature + provenance (26)", wrap=True)
-                arg = gr.Dataframe(label="Prompt registry channels (12)", wrap=True)
+                aad = gr.Dataframe(label="Admission: signature + provenance (8)", wrap=True)
+                arg = gr.Dataframe(label="Prompt registry channels (9)", wrap=True)
             abt.click(automate_view, [av, am, ab_, ac, acr, an, ap, session], [ain, apa, afu, apr, aad, arg])
 
         with gr.Tab("🧪 3 · Models"):
             gr.HTML(header(3))
-            gr.Markdown(back(25, 24, 22, 23))
+            gr.Markdown(back(11, 12, 13, 14))
             with gr.Row():
-                mn = gr.Number(0.810, label="New mean nDCG (24)")
+                mn = gr.Number(0.810, label="New mean nDCG (12)")
                 msn = gr.Number(0.003, label="New sd over seeds")
                 mo = gr.Number(0.780, label="Old mean")
                 mso = gr.Number(0.004, label="Old sd")
             with gr.Row():
-                mc = gr.Radio(["v8", "v8.1"], value="v8", label="Candidate in shadow (22)")
+                mc = gr.Radio(["v8", "v8.1"], value="v8", label="Candidate in shadow (13)")
                 ml = gr.Slider(1.0, 4.0, 1.5, step=0.1, label="Latency limit vs v7")
             mb = gr.Button("Compare and promote", variant="primary")
             mi = gr.Markdown()
             with gr.Row():
-                mdg = gr.Dataframe(label="Nightly retrain DAG (25)")
-                mbf = gr.Dataframe(label="30-day backfill (25)")
+                mdg = gr.Dataframe(label="Nightly retrain DAG (11)")
+                mbf = gr.Dataframe(label="30-day backfill (11)")
             with gr.Row():
-                mct = gr.Dataframe(label="What each version costs (22)")
-                mrg = gr.Dataframe(label="Registry: 3 December (23)", wrap=True)
+                mct = gr.Dataframe(label="What each version costs (13)")
+                mrg = gr.Dataframe(label="Registry: 3 December (14)", wrap=True)
             mb.click(models_view, [mn, msn, mo, mso, mc, ml], [mi, mdg, mbf, mct, mrg])
 
         with gr.Tab("☁️ 4 · Cloud"):
             gr.HTML(header(4))
-            gr.Markdown(back(9, 7, 8))
+            gr.Markdown(back(15, 16, 17))
             with gr.Row():
-                cf = gr.Checkbox(False, label="Human-handover fallback when the LLM API is down (7)")
-                cr = gr.Slider(1, 100, 12, step=1, label="Dispute events a second (8)")
-                cs = gr.Slider(0.5, 5, 1.5, step=0.5, label="Seconds each (8)")
+                cf = gr.Checkbox(False, label="Human-handover fallback when the LLM API is down (16)")
+                cr = gr.Slider(1, 100, 12, step=1, label="Dispute events a second (17)")
+                cs = gr.Slider(0.5, 5, 1.5, step=0.5, label="Seconds each (17)")
             cb = gr.Button("Check", variant="primary")
             ci = gr.Markdown()
             with gr.Row():
-                cbr = gr.Dataframe(label="Six stacks, not one state (9)")
-                cpo = gr.Dataframe(label="Policy on 140 infra PRs (9)")
-            cpl = gr.Dataframe(label="Three plans through the policy (9)", wrap=True)
+                cbr = gr.Dataframe(label="Six stacks, not one state (15)")
+                cpo = gr.Dataframe(label="Policy on 140 infra PRs (15)")
+            cpl = gr.Dataframe(label="Three plans through the policy (15)", wrap=True)
             with gr.Row():
-                cre = gr.Dataframe(label="A retried event, three times (8)")
-                csv = gr.Dataframe(label="Functions vs a container (8)", wrap=True)
+                cre = gr.Dataframe(label="A retried event, three times (17)")
+                csv = gr.Dataframe(label="Functions vs a container (17)", wrap=True)
             cb.click(cloud_view, [cf, cr, cs], [ci, cbr, cpo, cpl, cre, csv])
 
         with gr.Tab("📈 5 · Scale"):
             gr.HTML(header(5))
-            gr.Markdown(back(17, 18, 19))
+            gr.Markdown(back(18, 19, 20))
             with gr.Row():
-                sr = gr.Slider(1, 150, 95, step=1, label="Requests a second (18)")
-                sl = gr.Slider(0.5, 5, 2.1, step=0.1, label="Seconds each (18)")
-                sp = gr.Slider(1, 20, 6, step=1, label="In flight per pod (18)")
-                sc = gr.Slider(5, 100, 30, step=1, label="Max pods: LLM quota (18)")
-                su = gr.Slider(0.5, 1.0, 1.0, step=0.01, label="GPU memory used (19)")
+                sr = gr.Slider(1, 150, 95, step=1, label="Requests a second (19)")
+                sl = gr.Slider(0.5, 5, 2.1, step=0.1, label="Seconds each (19)")
+                sp = gr.Slider(1, 20, 6, step=1, label="In flight per pod (19)")
+                sc = gr.Slider(5, 100, 30, step=1, label="Max pods: LLM quota (19)")
+                su = gr.Slider(0.5, 1.0, 1.0, step=0.01, label="GPU memory used (20)")
             sb = gr.Button("Scale", variant="primary")
             si = gr.Markdown()
             with gr.Row():
-                spt = gr.Dataframe(label="Pods by load (18)")
-                srs = gr.Dataframe(label="Right-sizing (17)")
-                skv = gr.Dataframe(label="80 GB GPU: KV cache (19)")
+                spt = gr.Dataframe(label="Pods by load (19)")
+                srs = gr.Dataframe(label="Right-sizing (18)")
+                skv = gr.Dataframe(label="80 GB GPU: KV cache (20)")
             with gr.Row():
-                sbt = gr.Dataframe(label="Reranker batching (19)")
+                sbt = gr.Dataframe(label="Reranker batching (20)")
                 ssh = gr.Dataframe(label="Self-host or API? (19)", wrap=True)
             sb.click(scale_view, [sr, sl, sp, sc, su], [si, spt, srs, skv, sbt, ssh])
 
         with gr.Tab("🚦 6 · Release"):
             gr.HTML(header(6))
-            gr.Markdown(back(16, 15, 14, 21))
+            gr.Markdown(back(21, 22, 23, 24))
             with gr.Row():
-                rs = gr.Slider(1, 12, 3, step=1, label="maxSurge (16)")
-                rp1 = gr.Slider(0.005, 0.05, 0.01, step=0.005, label="Baseline error rate (14)")
-                rp2 = gr.Slider(0.01, 0.10, 0.015, step=0.005, label="Error rate to detect (14)")
-                ru = gr.Textbox("asha", label="User (21)")
+                rs = gr.Slider(1, 12, 3, step=1, label="maxSurge (21)")
+                rp1 = gr.Slider(0.005, 0.05, 0.01, step=0.005, label="Baseline error rate (23)")
+                rp2 = gr.Slider(0.01, 0.10, 0.015, step=0.005, label="Error rate to detect (23)")
+                ru = gr.Textbox("asha", label="User (24)")
                 rpc = gr.Slider(0, 100, 25, step=5, label="Rollout % (21)")
             rb = gr.Button("Release", variant="primary")
             ri = gr.Markdown()
             with gr.Row():
-                rro = gr.Dataframe(label="Rolling update, 12 pods (16)")
-                rst = gr.Dataframe(label="Time to decide at each step (14)")
-            rv = gr.Dataframe(label="Prompt v13's canary (14)", wrap=True)
+                rro = gr.Dataframe(label="Rolling update, 12 pods (21)")
+                rst = gr.Dataframe(label="Time to decide at each step (23)")
+            rv = gr.Dataframe(label="Prompt v13's canary (23)", wrap=True)
             with gr.Row():
-                rbg = gr.Dataframe(label="Blue/green index swap (15)", wrap=True)
-                rff = gr.Dataframe(label="Feature flags (21)", wrap=True)
+                rbg = gr.Dataframe(label="Blue/green index swap (22)", wrap=True)
+                rff = gr.Dataframe(label="Feature flags (24)", wrap=True)
             rb.click(release_view, [rs, rp1, rp2, ru, rpc], [ri, rro, rst, rv, rbg, rff])
 
         with gr.Tab("🩺 7 · Operate"):
             gr.HTML(header(7))
-            gr.Markdown(back(10, 11, 13))
+            gr.Markdown(back(25, 26, 27))
             with gr.Row():
-                orr = gr.Checkbox(False, label="Readiness checks the shared Redis (10)")
-                obu = gr.Slider(1, 30, 16, step=0.5, label="Burn rate (11)")
-                oho = gr.Slider(0.1, 72, 0.2, step=0.1, label="Hours it lasts (11)")
+                orr = gr.Checkbox(False, label="Readiness checks the shared Redis (25)")
+                obu = gr.Slider(1, 30, 16, step=0.5, label="Burn rate (26)")
+                oho = gr.Slider(0.1, 72, 0.2, step=0.1, label="Hours it lasts (26)")
                 och = gr.Dropdown(["flag", "prompt", "model", "image", "config", "schema contract step"],
-                                  value="model", label="What changed (13)")
+                                  value="model", label="What changed (27)")
             obt = gr.Button("Check", variant="primary")
             oin = gr.Markdown()
             with gr.Row():
-                opr = gr.Dataframe(label="Three probes (10)", wrap=True)
-                ore = gr.Dataframe(label="A 40-second Redis slowdown (10)", wrap=True)
+                opr = gr.Dataframe(label="Three probes (25)", wrap=True)
+                ore = gr.Dataframe(label="A 40-second Redis slowdown (25)", wrap=True)
             with gr.Row():
-                oru = gr.Dataframe(label="Burn-rate alert rules (11)")
-                orb = gr.Dataframe(label="Rollback paths (13)")
+                oru = gr.Dataframe(label="Burn-rate alert rules (26)")
+                orb = gr.Dataframe(label="Rollback paths (27)")
             with gr.Row():
                 oti = gr.Dataframe(label="3 December, minute by minute", wrap=True)
                 omt = gr.Dataframe(label="MTTR, 12 minutes")

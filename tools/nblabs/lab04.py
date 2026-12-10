@@ -1,4 +1,4 @@
-"""Lab 4 · Cloud: infrastructure as code (9), high availability (7), serverless (8)."""
+"""Lab 4 · Cloud: infrastructure as code (15), high availability (16), serverless (17)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "04_cloud"
@@ -20,7 +20,7 @@ resources in all. Nobody clicks them into existence; they're code, reviewed like
     code('''from deplab import checks, cloud
 # What: Load the course helpers: checks and cloud tools. Why: the cloud setup is code too, and needs the same care.'''),
     md(f"""
-## Part A · Infrastructure as code {concept_tag(9)}
+## Part A · Infrastructure as code {concept_tag(15)}
 
 **Terraform** describes the resources; `plan` shows what will change; `apply` changes it, from CI only. One state
 file for everything is slow to plan and dangerous to apply, so Kiran split it into six stacks.
@@ -44,7 +44,7 @@ reads the plan before anyone approves it:
 print("140 infra PRs:", cloud.POLICY_140)
 # What: Print the results across 140 infrastructure changes. Why: what the policy caught in practice.'''),
     md(f"""
-## Part B · How available is it, end to end? {concept_tag(7)}
+## Part B · How available is it, end to end? {concept_tag(16)}
 
 Parts that are **all needed** (in series) multiply. Redundant copies, **any one enough** (in parallel), fail only
 together: 1 − (1 − a)ⁿ. Three zones at 99.5 % each are 1 − 0.005³ ≈ 99.99999 %.
@@ -84,7 +84,7 @@ print("with a human-handover fallback:", cloud.availability(fallback=True))
 the problem; the single external dependency is. A fallback that hands customers to a human queue when the LLM is down
 lifts it to **99.90 %**. Game days (planned failure drills) check that the fallback actually works.
 
-## Part C · Functions for spiky events """ + concept_tag(8) + """
+## Part C · Functions for spiky events """ + concept_tag(17) + """
 
 Dispute events (PowerCo's refund confirmations) arrive in bursts and go through a queue to a function. How many run at
 once? **Little's law**: in flight = arrival rate × time each takes.

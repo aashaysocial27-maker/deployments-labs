@@ -48,18 +48,18 @@ class Provider:
 class Design:
     """Every lever the labs switch. NAIVE has none of them; DESIGNED has all."""
     name: str = "designed"
-    deployments: int = 5          # SD 7: spread over several deployments
-    routing: bool = True          # SD 2: small / mid / reasoning by question
-    prefix_cache: bool = True     # SD 18
-    semantic_cache: bool = True   # SD 17
-    single_flight: bool = True    # SD 20
-    timeout: float = 3.0          # SD 8: seconds to the first token, then give up
-    fallback: bool = True         # SD 15: try the next provider
-    breaker: bool = True          # SD 9
-    shedding: bool = True         # SD 19
-    in_house: bool = True         # SD 15, 22: own GPUs as the last model in the chain
-    fair: bool = True             # SD 11: tenants can't starve each other (budgets)
-    summarise_history: bool = True  # SD 6: old turns as a short summary (changes cost, not timing here)
+    deployments: int = 5          # SD 19: spread over several deployments
+    routing: bool = True          # SD 5: small / mid / reasoning by question
+    prefix_cache: bool = True     # SD 9
+    semantic_cache: bool = True   # SD 10
+    single_flight: bool = True    # SD 11
+    timeout: float = 3.0          # SD 20: seconds to the first token, then give up
+    fallback: bool = True         # SD 22: try the next provider
+    breaker: bool = True          # SD 21
+    shedding: bool = True         # SD 23
+    in_house: bool = True         # SD 22, 13: own GPUs as the last model in the chain
+    fair: bool = True             # SD 3: tenants can't starve each other (budgets)
+    summarise_history: bool = True  # SD 8: old turns as a short summary (changes cost, not timing here)
     tenant_tpm: tuple = (("retail", 6_000_000), ("business", 3_000_000), ("examplecard", 1_000_000))
 
 
@@ -110,7 +110,7 @@ def traffic(seconds: float = 240, start: float = -60, peak: float = prices.PEAK_
         key = rnd.choice(FAQS) if size == "small" and rnd.random() < 0.6 else None
         out.append(Req(i, t, tenant, size, pr, key))
         i += 1
-    rush = [Req(0, 0.0 + rnd.random(), "retail", "small", 1, PEAK_KEY) for _ in range(300)]   # SD 20
+    rush = [Req(0, 0.0 + rnd.random(), "retail", "small", 1, PEAK_KEY) for _ in range(300)]   # SD 11
     out += rush
     out += [replace(e) for e in extra]
     out.sort(key=lambda r: r.t)
@@ -144,7 +144,7 @@ def providers(design: Design, outage: bool = True) -> dict[str, list[Provider]]:
 
 
 class Breaker:
-    """SD 9: open after `fails` failures in the last `window` calls; try one call again after `cooldown` s."""
+    """SD 21: open after `fails` failures in the last `window` calls; try one call again after `cooldown` s."""
 
     def __init__(self, window: int = 10, fails: int = 5, cooldown: float = 30.0):
         self.window, self.fails, self.cooldown = window, fails, cooldown

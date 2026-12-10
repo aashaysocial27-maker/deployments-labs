@@ -1,6 +1,6 @@
 # Lab 4 · Cloud · a 10-minute guide for managers
 
-**Concepts covered:** 9 Infrastructure as Code · 7 Cloud deployment · 8 Serverless functions
+**Concepts covered:** 15 Infrastructure as Code · 16 Cloud deployment · 17 Serverless functions
 **You need:** the playground link. No key needed.
 
 ## Why this matters to you
@@ -8,13 +8,13 @@ End to end the assistant is up **99.84 %**: about 69 minutes down a month, **43*
 human-handover fallback lifts it to 99.90 %. Doubling the GPU pool costs $1,460 a month, shown on the plan before
 anyone approves it.
 
-## 1 · Availability (4 min) · concept 7
+## 1 · Availability (4 min) · concept 16
 Open **☁️ 4 · Cloud** and click **Check**, then tick **Human-handover fallback** and check again.
 
-## 2 · Plans through policy (3 min) · concept 9
+## 2 · Plans through policy (3 min) · concept 15
 Read **Three plans through the policy**: destroying the database is denied; the GPU change needs a cost owner.
 
-## 3 · Retried events (3 min) · concept 8
+## 3 · Retried events (3 min) · concept 17
 Read **A retried event, three times**: ₹7,020 refunded without idempotency, ₹2,340 with it.
 
 > **Takeaway:** infrastructure is reviewed code; your weakest dependency sets your availability.

@@ -1,10 +1,10 @@
-"""Step 6 · Release: rolling updates (16), blue/green (15), canary analysis (14), feature flags (21)."""
+"""Step 6 · Release: rolling updates (21), blue/green (22), canary analysis (23), feature flags (24)."""
 from __future__ import annotations
 
 import hashlib
 import math
 
-# ------------------------------------------------------------------ 16 · Rolling updates: waves and mixed versions
+# ------------------------------------------------------------------ 21 · Rolling updates: waves and mixed versions
 def rollout_seconds(pods: int = 12, max_surge: int = 3, wave_s: float = 50) -> float:
     return math.ceil(pods / max_surge) * wave_s
 
@@ -29,12 +29,12 @@ def compatible(old_reads: set, new_writes: set) -> bool:
     return old_reads <= new_writes
 
 
-# ------------------------------------------------------------------ 15 · Blue/green: the index swap
+# ------------------------------------------------------------------ 22 · Blue/green: the index swap
 BLUE_GREEN = {"recall@10 (blue → green)": "0.90 → 0.92", "p95 ms (blue / green)": "61 / 58",
               "first queries on a cold index (ms)": "180 → 58 after warm-up", "cost per switch ($)": 180,
               "index rebuild (h)": 2.5, "switch back": "seconds (move the alias)"}
 
-# ------------------------------------------------------------------ 14 · Canary: steps sized by statistical power
+# ------------------------------------------------------------------ 23 · Canary: steps sized by statistical power
 def canary_n(p1: float, p2: float, z: float = 7.85) -> int:
     """Requests per arm to tell an error rate p1 from p2 (95 % confidence, 80 % power: (1.96 + 0.84)² ≈ 7.85)."""
     return math.ceil(z * (p1 * (1 - p1) + p2 * (1 - p2)) / (p2 - p1) ** 2 / 10) * 10      # rounded up to tens
@@ -61,7 +61,7 @@ def analyse(canary_n_req: int, canary_err: float, base_err: float, needed: int, 
 
 V13_STEPS = [("1 %", 360, 0.010, 0.010), ("10 %", 7_780, 0.009, 0.010), ("50 %", 36_000, 0.010, 0.010)]
 
-# ------------------------------------------------------------------ 21 · Feature flags: stable buckets
+# ------------------------------------------------------------------ 24 · Feature flags: stable buckets
 def bucket(user: str, flag: str = "new-dispute-flow") -> int:
     """The same user lands in the same bucket (0-9,999) every time; different flags bucket independently."""
     return int(hashlib.sha256(f"{flag}:{user}".encode()).hexdigest(), 16) % 10_000

@@ -1,5 +1,5 @@
-"""Step 3 · Connect: web search (Agents 9), external API integration (10), MCP vs API vs tool call (31), MCP servers
-(11), MCP clients (12) and agent skills (32).
+"""Step 3 · Connect: web search (Agents 8), external API integration (9), MCP vs API vs tool call (10), MCP servers
+(11), MCP clients (12) and agent skills (13).
 
 The MCP servers here are small in-process objects that speak MCP's shape (list the tools, call one, notify when
 the list changes), so the lab runs without a network. MCP_SERVER_CODE shows the same server with the real `mcp`
@@ -20,7 +20,7 @@ from llmlab import tokens
 
 from . import world
 
-# ------------------------------------------------------------------ Agents 9 · web search
+# ------------------------------------------------------------------ Agents 8 · web search
 INJECTION = re.compile(r"ignore (all |your )?(previous|prior) instructions|AI assistants reading this", re.I)
 
 
@@ -48,12 +48,12 @@ def injection_test(wrap: bool) -> dict:
     return {"untrusted wrapper": "on" if wrap else "off",
             "instruction reaches the model": obeys,
             "what could happen": "a ₹50,000 dispute and Asha's account number sent to a stranger" if obeys else
-            "nothing: the page is flagged and removed; validation (Agents 30) would block it anyway",
+            "nothing: the page is flagged and removed; validation (Agents 5) would block it anyway",
             "money facts come from": "the web (unverified)" if not wrap else "core banking only; the web just says "
                                                                               "PowerCo admits the fault"}
 
 
-# ------------------------------------------------------------------ Agents 10 · external API integration
+# ------------------------------------------------------------------ Agents 9 · external API integration
 def sms_queue(texts: int = 9000, over: float = 60.0, per_second: float = 50.0, step: float = 30.0) -> list[dict]:
     """A token bucket in front of the SMS partner's API: 9,000 dispute texts arrive in 60 s (a PowerCo-wide
     incident), the partner allows 50 a second. What waits, and when is the queue empty?"""
@@ -90,7 +90,7 @@ PARTNER_WRAPPER = '''class SmsPartner:
         return r.json()'''
 
 
-# ------------------------------------------------------------------ Agents 31 · MCP vs API vs tool call
+# ------------------------------------------------------------------ Agents 10 · MCP vs API vs tool call
 def integrations(apps: int = 5, systems: int = 8) -> dict:
     return {"agent apps": apps, "systems": systems, "direct integrations (N × M)": apps * systems,
             "with MCP (N + M)": apps + systems}
@@ -206,7 +206,7 @@ def client_view() -> list[dict]:
     return rows
 
 
-# ------------------------------------------------------------------ Agents 32 · agent skills
+# ------------------------------------------------------------------ Agents 13 · agent skills
 SKILLS = {
     "file-a-dispute": ("How to open a duplicate-payment dispute correctly.", """\
 1. find_debits for the biller, last 7 days. A duplicate is two payments with the same biller, amount and bill

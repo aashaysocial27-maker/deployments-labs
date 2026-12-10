@@ -1,4 +1,4 @@
-"""Step 5 · Retrieve & rank: concepts 9 (BM25), 10 (hybrid search), 8 (metadata filtering) and 11 (reranking).
+"""Step 5 · Retrieve & rank: concepts 13 (BM25), 14 (hybrid search), 15 (metadata filtering) and 16 (reranking).
 
     from raglab import retrieve
     r = retrieve.Retriever(chunks)                              # BM25 + a vector store over the same chunks
@@ -27,7 +27,7 @@ class Hit:
     why: dict = field(default_factory=dict)     # ranks and scores from each method
 
 
-# ----------------------------------------------------------------------------- BM25 (concept 9)
+# ----------------------------------------------------------------------------- BM25 (concept 13)
 class BM25:
     """Okapi BM25: a chunk scores for each query word it contains, more for rare words (IDF), with diminishing
     returns for repeats (k1) and a penalty for long chunks (b)."""
@@ -65,7 +65,7 @@ class BM25:
         return [(t, round(self.idf.get(t, 0.0), 2)) for t in dict.fromkeys(T.tokens(query))]
 
 
-# ----------------------------------------------------------------------------- hybrid (concept 10)
+# ----------------------------------------------------------------------------- hybrid (concept 14)
 def rrf(rankings: list[list[tuple[Chunk, float]]], k: int = 60) -> list[tuple[Chunk, float]]:
     """Reciprocal rank fusion: score = sum of 1/(k + rank) over the rankings. Uses ranks, not scores, so BM25's
     and cosine's different scales don't matter."""
@@ -77,7 +77,7 @@ def rrf(rankings: list[list[tuple[Chunk, float]]], k: int = 60) -> list[tuple[Ch
     return [(by_id[i], s) for i, s in score.most_common()]
 
 
-# ----------------------------------------------------------------------------- reranking (concept 11)
+# ----------------------------------------------------------------------------- reranking (concept 16)
 ASKS = [  # what kind of answer the question wants, and how a chunk shows it has one
     (r"how long|when|how soon|how fast|kab|days?\b", r"within \d|\d+ (working )?days|immediately|straight away|"
                                                     r"as soon as|\d+(am|pm)"),
@@ -113,7 +113,7 @@ RERANK_SYSTEM = ("You rank search results for a bank's customer-support assistan
 
 
 def rerank_llm(question: str, hits: list[Hit], model: str, session: dict | None = None) -> tuple[list[Hit], str]:
-    """A model reads the short-list and scores each passage (structured output, LLM concept 9). Falls back to the
+    """A model reads the short-list and scores each passage (structured output, LLM concept 20). Falls back to the
     offline close read when no model answers."""
     from llmlab import providers
     docs = [(h.chunk.id, h.chunk.text) for h in hits]

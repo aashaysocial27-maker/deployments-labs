@@ -18,12 +18,12 @@ from . import agent, bridge
 
 @dataclass
 class Design:
-    prompt_cache: bool = True          # Agents 16
-    parallel_lookups: bool = True      # Agents 28
-    checkpoints: bool = True           # Agents 14
-    reflection: bool = True            # Agents 24
-    writer_split: bool = True          # Agents 25
-    route_with_code: bool = True       # Agents 29: 35 % code / 25 % one call / 30 % agent / 10 % ask
+    prompt_cache: bool = True          # Agents 20
+    parallel_lookups: bool = True      # Agents 17
+    checkpoints: bool = True           # Agents 41
+    reflection: bool = True            # Agents 18
+    writer_split: bool = True          # Agents 34
+    route_with_code: bool = True       # Agents 2: 35 % code / 25 % one call / 30 % agent / 10 % ask
     messages_per_day: int = 1_000_000
     crash_rate: float = 0.001          # worker crashes per run
 
@@ -53,7 +53,7 @@ def budget(d: Design | None = None) -> list[dict]:
     out.append({"stage": "Total for Asha", "seconds": round(total_s, 1), "cost (¢)": round(total_c + crash_extra, 2),
                 "concepts": ""})
     out.append({"stage": "Afterwards: memory job (off her path)", "seconds": 1.5, "cost (¢)": 0.1,
-                "concepts": "37, 20, 42, 21"})
+                "concepts": "32, 29, 30, 31"})
     return out
 
 
@@ -71,16 +71,16 @@ def plan(d: Design | None = None) -> list[dict]:
     share_agent = 0.30 if d.route_with_code else 1.0
     tasks = 300_000 * k * (share_agent / 0.30)
     loop_c = agent.loop_cost(cached_share=0.8 if d.prompt_cache else 0.0) * 100
-    rows = [("Intent classifier (7)", "1 M a day, 35/s peak", 10 * k),
-            ("Single model calls (29)", "250,000 a day, 0.5¢", 1_250 * k if d.route_with_code else 0),
-            ("Clarifying questions (29)", "100,000 a day, 0.1¢", 100 * k if d.route_with_code else 0),
-            ("Agent loop (4, 16)", f"{tasks:,.0f} tasks, {loop_c:.1f}¢ each", tasks * loop_c / 100),
-            ("Web search (9)", "40 % of tasks, 0.5¢", tasks * 0.4 * 0.005),
-            ("SMS (10)", "≈ 30,000 dispute texts", 30 * k),
-            ("Reflection (24)", "one review a task, 0.4¢", tasks * 0.004 if d.reflection else 0),
-            ("Writer (25)", "one call a task, 0.05¢", tasks * 0.0005 if d.writer_split else 0),
-            ("Memory pipeline (20, 42, 37, 36)", "12/s × 1.5 s, 24 workers", 355 * k),
-            ("Runtime: MCP, Postgres, Redis (11, 19, 14)", "73 tool calls/s, 25 writes/s",
+    rows = [("Intent classifier (1)", "1 M a day, 35/s peak", 10 * k),
+            ("Single model calls (2)", "250,000 a day, 0.5¢", 1_250 * k if d.route_with_code else 0),
+            ("Clarifying questions (2)", "100,000 a day, 0.1¢", 100 * k if d.route_with_code else 0),
+            ("Agent loop (14, 20)", f"{tasks:,.0f} tasks, {loop_c:.1f}¢ each", tasks * loop_c / 100),
+            ("Web search (8)", "40 % of tasks, 0.5¢", tasks * 0.4 * 0.005),
+            ("SMS (9)", "≈ 30,000 dispute texts", 30 * k),
+            ("Reflection (18)", "one review a task, 0.4¢", tasks * 0.004 if d.reflection else 0),
+            ("Writer (34)", "one call a task, 0.05¢", tasks * 0.0005 if d.writer_split else 0),
+            ("Memory pipeline (29, 30, 32, 33)", "12/s × 1.5 s, 24 workers", 355 * k),
+            ("Runtime: MCP, Postgres, Redis (11, 23, 41)", "73 tool calls/s, 25 writes/s",
              250 * k * (1.0 if d.checkpoints else 0.8))]
     out = [{"component": c, "load": l, "$ a day": round(v)} for c, l, v in rows]
     total = sum(r["$ a day"] for r in out)

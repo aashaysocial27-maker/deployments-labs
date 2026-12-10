@@ -1,14 +1,14 @@
 """The 33 Evals concepts, the 9 steps (one lab each), the 9 chains, and the links back to the earlier tracks.
 
-Numbers follow the Evals decks (Beginners, Intermediate, Advanced). "Evals 9" is concept 9 of this track; "LLM 14",
-"RAG 21", "SD 8" and "Agents 30" are concepts of the LLM Concepts, RAG Concepts, AI System Design and AI Agents
+Numbers follow the Evals decks (Beginners, Intermediate, Advanced). "Evals 11" is concept 11 of this track; "LLM 21",
+"RAG 21", "SD 20" and "Agents 5" are concepts of the LLM Concepts, RAG Concepts, AI System Design and AI Agents
 tracks.
 
 The rule for links: a lab names only the earlier concepts it actually uses, in one line each, with a link to the lab
 that teaches them. It never re-teaches them.
 
     from evallab import concepts
-    concepts.back_box(9)           # markdown: the earlier concepts faithfulness uses, one line each, linked
+    concepts.back_box(11)           # markdown: the earlier concepts faithfulness uses, one line each, linked
 """
 from __future__ import annotations
 
@@ -23,76 +23,76 @@ TRACK = "Evals"
 
 # id: (name, step, one line, as in the decks)
 CONCEPTS: dict[int, tuple[str, int, str]] = {
-    1: ("Golden datasets", 1, "A fixed, trusted set of test conversations with known good answers."),
-    2: ("Error analysis", 1, "Read real conversations, name the ways the assistant fails, and count them."),
-    3: ("Failure handling", 5, "Test how the assistant behaves when tools fail, and make sure eval errors aren't "
-                               "counted as passes."),
-    4: ("LLM as a judge", 2, "Use a language model to score answers against a rubric, at the speed of a computer."),
-    5: ("Synthetic test data", 1, "Generate extra test cases with an LLM to cover rare situations and new phrasings."),
-    6: ("Regression evals in CI", 5, "Run the eval automatically on every change, and block changes that make "
-                                     "things worse."),
-    7: ("Multi-turn evals", 4, "Test a whole conversation, turn by turn, not just one question and one answer."),
-    8: ("Multi-session evals", 4, "Check that the assistant remembers correctly across separate conversations, "
-                                  "days apart."),
-    9: ("Faithfulness", 3, "Is every claim in the answer supported by the documents and data it was given?"),
-    10: ("Hallucination detection", 3, "Find answers that state things that are not true or not in the sources."),
-    11: ("A/B testing prompts", 8, "Give two prompt versions to two groups of real users and compare the results."),
-    12: ("A/B testing models", 8, "Compare two models on live traffic: quality, cost and speed together."),
-    13: ("Tracing", 6, "Record every step of a request (model calls, tools, timings) as one connected story."),
-    14: ("Langfuse", 6, "An open-source platform to view traces, score them and manage prompts and datasets."),
-    15: ("Opik", 6, "Another open-source platform for tracing and evaluation, with built-in judge metrics."),
-    16: ("Cost per request", 7, "How much one answer costs: tokens, tools and everything else, per request."),
-    17: ("P95 latency", 7, "The time within which 95 % of requests finish: what most customers actually experience."),
-    18: ("Judge calibration", 2, "Check how often the judge agrees with people, and adjust it until it does."),
-    19: ("Repeat runs for flaky results", 5, "Run each test several times, because LLM answers vary from run to run."),
-    20: ("Pairwise comparison", 2, "Show the judge two answers and ask which is better, instead of grading one "
-                                   "alone."),
-    21: ("Rubric scoring", 2, "A checklist of what a good answer must contain, with points for each item."),
-    22: ("Answer relevance", 3, "Does the answer actually address what the customer asked?"),
-    23: ("Context precision", 3, "Did the search step bring back the right documents, ranked near the top?"),
-    24: ("Tool call accuracy", 4, "Did the assistant call the right tool, with the right inputs?"),
-    25: ("Trajectory evals", 4, "Check the whole path of steps the assistant took, not only the final answer."),
-    26: ("Human labeling", 1, "People mark conversations as good or bad, with a reason, so every score has a "
+    1: ("Error analysis", 1, "Read real conversations, name the ways the assistant fails, and count them."),
+    2: ("Human labeling", 1, "People mark conversations as good or bad, with a reason, so every score has a "
                               "trusted reference."),
-    27: ("Prompt drift checks", 5, "Catch prompt changes that happen outside the normal review, and their effects."),
-    28: ("OpenTelemetry for LLMs", 6, "An open standard for recording traces, so any tool can read them."),
-    29: ("User feedback loops", 9, "Collect what users tell you (thumbs, comments, actions) and feed it back into "
-                                   "evals."),
-    30: ("Interleaving", 8, "Mix results from two versions in one list and let users' choices pick the winner."),
-    31: ("Multi-armed bandits", 8, "Shift traffic towards the best version automatically while you are still "
+    3: ("Golden datasets", 1, "A fixed, trusted set of test conversations with known good answers."),
+    4: ("Synthetic test data", 1, "Generate extra test cases with an LLM to cover rare situations and new phrasings."),
+    5: ("Rubric scoring", 2, "A checklist of what a good answer must contain, with points for each item."),
+    6: ("LLM as a judge", 2, "Use a language model to score answers against a rubric, at the speed of a computer."),
+    7: ("Pairwise comparison", 2, "Show the judge two answers and ask which is better, instead of grading one "
+                                   "alone."),
+    8: ("Judge calibration", 2, "Check how often the judge agrees with people, and adjust it until it does."),
+    9: ("Answer relevance", 3, "Does the answer actually address what the customer asked?"),
+    10: ("Context precision", 3, "Did the search step bring back the right documents, ranked near the top?"),
+    11: ("Faithfulness", 3, "Is every claim in the answer supported by the documents and data it was given?"),
+    12: ("Hallucination detection", 3, "Find answers that state things that are not true or not in the sources."),
+    13: ("Tool call accuracy", 4, "Did the assistant call the right tool, with the right inputs?"),
+    14: ("Trajectory evals", 4, "Check the whole path of steps the assistant took, not only the final answer."),
+    15: ("Multi-turn evals", 4, "Test a whole conversation, turn by turn, not just one question and one answer."),
+    16: ("Multi-session evals", 4, "Check that the assistant remembers correctly across separate conversations, "
+                                  "days apart."),
+    17: ("Repeat runs for flaky results", 5, "Run each test several times, because LLM answers vary from run to run."),
+    18: ("Failure handling", 5, "Test how the assistant behaves when tools fail, and make sure eval errors aren't "
+                               "counted as passes."),
+    19: ("Regression evals in CI", 5, "Run the eval automatically on every change, and block changes that make "
+                                     "things worse."),
+    20: ("Prompt drift checks", 5, "Catch prompt changes that happen outside the normal review, and their effects."),
+    21: ("Tracing", 6, "Record every step of a request (model calls, tools, timings) as one connected story."),
+    22: ("OpenTelemetry for LLMs", 6, "An open standard for recording traces, so any tool can read them."),
+    23: ("Langfuse", 6, "An open-source platform to view traces, score them and manage prompts and datasets."),
+    24: ("Opik", 6, "Another open-source platform for tracing and evaluation, with built-in judge metrics."),
+    25: ("Cost per request", 7, "How much one answer costs: tokens, tools and everything else, per request."),
+    26: ("P95 latency", 7, "The time within which 95 % of requests finish: what most customers actually experience."),
+    27: ("A/B testing prompts", 8, "Give two prompt versions to two groups of real users and compare the results."),
+    28: ("A/B testing models", 8, "Compare two models on live traffic: quality, cost and speed together."),
+    29: ("Interleaving", 8, "Mix results from two versions in one list and let users' choices pick the winner."),
+    30: ("Multi-armed bandits", 8, "Shift traffic towards the best version automatically while you are still "
                                    "testing."),
+    31: ("User feedback loops", 9, "Collect what users tell you (thumbs, comments, actions) and feed it back into "
+                                   "evals."),
     32: ("Data drift", 9, "Notice when what users ask about changes, so your tests still match reality."),
     33: ("Model drift", 9, "Notice when the model's behaviour changes even though your prompt and data did not."),
 }
 
 # lab: (title, the question it answers for Asha's conversation, concept ids in deck order, notebook name)
 LABS: dict[int, tuple[str, str, list[int], str]] = {
-    1: ("Test set", "What should we test, and what does a good answer look like?", [2, 26, 1, 5], "01_test_set"),
-    2: ("Score", "How do we score thousands of answers, and can we trust the scorer?", [21, 4, 20, 18], "02_score"),
+    1: ("Test set", "What should we test, and what does a good answer look like?", [1, 2, 3, 4], "01_test_set"),
+    2: ("Score", "How do we score thousands of answers, and can we trust the scorer?", [5, 6, 7, 8], "02_score"),
     3: ("Grounding", "Does the answer address the question, and is every claim backed by a source?",
-        [22, 23, 9, 10], "03_grounding"),
-    4: ("Agents", "Did it take the right actions, in the right order, across turns and days?", [24, 25, 7, 8],
+        [9, 10, 11, 12], "03_grounding"),
+    4: ("Agents", "Did it take the right actions, in the right order, across turns and days?", [13, 14, 15, 16],
         "04_agents"),
-    5: ("Run reliably", "Are the results real, or noise, broken tools and unreviewed changes?", [19, 3, 6, 27],
+    5: ("Run reliably", "Are the results real, or noise, broken tools and unreviewed changes?", [17, 18, 19, 20],
         "05_run_reliably"),
-    6: ("Trace", "What exactly happened inside one request, and where do we look at it?", [13, 28, 14, 15],
+    6: ("Trace", "What exactly happened inside one request, and where do we look at it?", [21, 22, 23, 24],
         "06_trace"),
-    7: ("Cost & speed", "What does one answer cost, and how long do most customers wait?", [16, 17],
+    7: ("Cost & speed", "What does one answer cost, and how long do most customers wait?", [25, 26],
         "07_cost_and_speed"),
-    8: ("Experiment", "Is the new version better for real customers?", [11, 12, 30, 31], "08_experiment"),
-    9: ("Monitor", "Is it still good next month, as customers and models change?", [29, 32, 33], "09_monitor"),
+    8: ("Experiment", "Is the new version better for real customers?", [27, 28, 29, 30], "08_experiment"),
+    9: ("Monitor", "Is it still good next month, as customers and models change?", [31, 32, 33], "09_monitor"),
 }
 
 CHAINS = {
-    "Test set": [2, 26, 1, 5],
-    "Judge": [21, 4, 20, 18],
-    "Grounding": [22, 23, 9, 10],
-    "Agent": [24, 25, 7, 8],
-    "Gate": [19, 3, 6, 27],
-    "Observe": [13, 28, 14, 15],
-    "Budget": [16, 17, 12],
-    "Experiment": [11, 30, 31],
-    "Production": [29, 32, 33],
+    "Test set": [1, 2, 3, 4],
+    "Judge": [5, 6, 7, 8],
+    "Grounding": [9, 10, 11, 12],
+    "Agent": [13, 14, 15, 16],
+    "Gate": [17, 18, 19, 20],
+    "Observe": [21, 22, 23, 24],
+    "Budget": [25, 26, 28],
+    "Experiment": [27, 29, 30],
+    "Production": [31, 32, 33],
 }
 CHAIN_LINES = {
     "Test set": "From real failures to a test set you can trust.",
@@ -112,49 +112,49 @@ LAB_COLOURS = {1: "#0f766e", 2: "#2563eb", 3: "#7c3aed", 4: "#c026d3", 5: "#dc26
 # really uses. Concepts with no entry are new in this track (error analysis, human labels, pairwise comparison,
 # OpenTelemetry, Langfuse, Opik, A/B prompts, bandits).
 BACK: dict[int, list[tuple[str, int, str]]] = {
-    1: [("LLM", 16, "you chose a model on a fixed test set; a golden set is that set, kept trusted and versioned"),
-        ("Agents", 35, "the agent's eval ladder ran on fixed tasks; this is where those tasks come from")],
-    5: [("LLM", 8, "the generator is prompted with a few real cases as examples")],
-    21: [("LLM", 6, "a rubric is a prompt: each criterion is written so a model and a person read it the same way")],
-    4: [("LLM", 9, "the judge returns a structured verdict (reason first, then the score)"),
-        ("LLM", 14, "the judge is a model too, so it can be wrong: that's why it is calibrated")],
-    18: [("Agents", 7, "the intent classifier's confidence was calibrated the same way: compare with people's "
+    3: [("LLM", 1, "you chose a model on a fixed test set; a golden set is that set, kept trusted and versioned"),
+        ("Agents", 38, "the agent's eval ladder ran on fixed tasks; this is where those tasks come from")],
+    4: [("LLM", 8, "the generator is prompted with a few real cases as examples")],
+    5: [("LLM", 7, "a rubric is a prompt: each criterion is written so a model and a person read it the same way")],
+    6: [("LLM", 20, "the judge returns a structured verdict (reason first, then the score)"),
+        ("LLM", 21, "the judge is a model too, so it can be wrong: that's why it is calibrated")],
+    8: [("Agents", 1, "the intent classifier's confidence was calibrated the same way: compare with people's "
                        "labels")],
-    22: [("RAG", 4, "relevance embeds the question and a question regenerated from the answer"),
-         ("RAG", 5, "and compares them with cosine similarity")],
-    23: [("RAG", 14, "recall@k asks whether the needed chunk is in the top k; precision asks how high"),
+    9: [("RAG", 6, "relevance embeds the question and a question regenerated from the answer"),
+         ("RAG", 7, "and compares them with cosine similarity")],
+    10: [("RAG", 20, "recall@k asks whether the needed chunk is in the top k; precision asks how high"),
          ("RAG", 21, "NDCG and MRR are the same ranking measures, now run on every judged reply"),
-         ("RAG", 11, "the reranker is the step whose ranking this scores")],
-    9: [("LLM", 15, "every claim is checked against the source IDs the answer was given"),
-        ("RAG", 13, "a citation is only useful if the cited chunk supports the claim")],
-    10: [("LLM", 14, "a hallucination is what you met in the LLM track; here it is counted on live traffic")],
-    24: [("Agents", 1, "a tool call is the model asking your code to run a function: this checks the request"),
-         ("Agents", 30, "validation blocked bad calls at run time; tool call accuracy counts them across a test set")],
-    25: [("Agents", 4, "the trajectory is the agent loop's steps, read back in order"),
-         ("Agents", 6, "a stop condition that fires late shows up as extra steps"),
-         ("Agents", 15, "skipping the human approval is a forbidden step that scores 0")],
-    7: [("Agents", 18, "short-term memory must carry the amount and the date from turn 1 to turn 4")],
-    8: [("Agents", 19, "long-term memory is what a second conversation, days later, should recall"),
-        ("Agents", 42, "a memory saved without validation is what leaks into the next session")],
-    19: [("LLM", 5, "temperature and sampling are why the same case can pass, then fail")],
-    3: [("SD", 8, "a timed-out tool is a test case, not a crash of the eval"),
-        ("SD", 15, "the fallback reply is what the eval checks when the tool fails"),
-        ("Agents", 2, "retries with idempotency keys mean a retried tool call must not open a second dispute")],
-    6: [("Agents", 35, "the harness was tested on every change; CI makes that automatic and blocking")],
-    27: [("LLM", 7, "the system prompt is the thing that drifts; its hash is in every trace")],
-    13: [("Agents", 5, "each thought and action the agent logged becomes a span")],
-    16: [("LLM", 12, "cost per request starts from tokens × price"),
-         ("LLM", 10, "a cached prefix is billed at a tenth, which changes the cost per reply"),
-         ("SD", 13, "the levers that cut cost are the ones from System Design; this measures them per request")],
-    17: [("SD", 4, "time to first token is the first part of the wait"),
-         ("SD", 21, "the busier the servers, the longer the tail: the throughput vs latency trade-off")],
-    12: [("LLM", 16, "model selection offline becomes a live test on real traffic"),
-         ("SD", 2, "the router sends each arm's share of traffic to its model")],
-    30: [("RAG", 11, "two rankers' result lists are interleaved, like two rerankers' outputs")],
-    29: [("RAG", 13, "a thumbs-down on an answer points to the cited chunk that misled it")],
-    32: [("RAG", 4, "drift in what people ask can be measured on embeddings, not only on intent labels"),
-         ("Agents", 7, "the intent classifier's labels give the distribution to compare")],
-    33: [("LLM", 16, "pin a dated model version, as in model selection, so a silent change can be caught")],
+         ("RAG", 16, "the reranker is the step whose ranking this scores")],
+    11: [("LLM", 22, "every claim is checked against the source IDs the answer was given"),
+        ("RAG", 17, "a citation is only useful if the cited chunk supports the claim")],
+    12: [("LLM", 21, "a hallucination is what you met in the LLM track; here it is counted on live traffic")],
+    13: [("Agents", 3, "a tool call is the model asking your code to run a function: this checks the request"),
+         ("Agents", 5, "validation blocked bad calls at run time; tool call accuracy counts them across a test set")],
+    14: [("Agents", 14, "the trajectory is the agent loop's steps, read back in order"),
+         ("Agents", 19, "a stop condition that fires late shows up as extra steps"),
+         ("Agents", 42, "skipping the human approval is a forbidden step that scores 0")],
+    15: [("Agents", 21, "short-term memory must carry the amount and the date from turn 1 to turn 4")],
+    16: [("Agents", 23, "long-term memory is what a second conversation, days later, should recall"),
+        ("Agents", 30, "a memory saved without validation is what leaks into the next session")],
+    17: [("LLM", 19, "temperature and sampling are why the same case can pass, then fail")],
+    18: [("SD", 20, "a timed-out tool is a test case, not a crash of the eval"),
+        ("SD", 22, "the fallback reply is what the eval checks when the tool fails"),
+        ("Agents", 7, "retries with idempotency keys mean a retried tool call must not open a second dispute")],
+    19: [("Agents", 38, "the harness was tested on every change; CI makes that automatic and blocking")],
+    20: [("LLM", 6, "the system prompt is the thing that drifts; its hash is in every trace")],
+    21: [("Agents", 15, "each thought and action the agent logged becomes a span")],
+    25: [("LLM", 13, "cost per request starts from tokens × price"),
+         ("LLM", 17, "a cached prefix is billed at a tenth, which changes the cost per reply"),
+         ("SD", 27, "the levers that cut cost are the ones from System Design; this measures them per request")],
+    26: [("SD", 18, "time to first token is the first part of the wait"),
+         ("SD", 12, "the busier the servers, the longer the tail: the throughput vs latency trade-off")],
+    28: [("LLM", 1, "model selection offline becomes a live test on real traffic"),
+         ("SD", 5, "the router sends each arm's share of traffic to its model")],
+    29: [("RAG", 16, "two rankers' result lists are interleaved, like two rerankers' outputs")],
+    31: [("RAG", 17, "a thumbs-down on an answer points to the cited chunk that misled it")],
+    32: [("RAG", 6, "drift in what people ask can be measured on embeddings, not only on intent labels"),
+         ("Agents", 1, "the intent classifier's labels give the distribution to compare")],
+    33: [("LLM", 1, "pin a dated model version, as in model selection, so a silent change can be caught")],
 }
 
 NOTEBOOK = {"LLM": "https://colab.research.google.com/github/aashaysocial27-maker/llm-concepts-labs/blob/main/notebooks/",
@@ -244,7 +244,7 @@ def check() -> None:
     every = list(range(1, 34))
     assert sorted(CONCEPTS) == every
     assert sorted(i for _, _, ids, _ in LABS.values() for i in ids) == every
-    assert sorted(i for ids in CHAINS.values() for i in ids) == every     # Budget takes A/B models (12) from step 8
+    assert sorted(i for ids in CHAINS.values() for i in ids) == every     # Budget takes A/B models (28) from step 8
     for i, (_, step, _) in CONCEPTS.items():
         assert i in LABS[step][2], i
     for i, refs in BACK.items():

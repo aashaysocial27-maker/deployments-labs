@@ -1,5 +1,5 @@
-"""Step 3 · Models: Airflow orchestration (25), MLflow experiment tracking (24), model versioning (22),
-model registries (23). The reranker's path from a training run to the 'production' alias."""
+"""Step 3 · Models: Airflow orchestration (11), MLflow experiment tracking (12), model versioning (13),
+model registries (14). The reranker's path from a training run to the 'production' alias."""
 from __future__ import annotations
 
 import math

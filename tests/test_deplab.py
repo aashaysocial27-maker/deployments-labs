@@ -17,11 +17,11 @@ from deplab import (automate, bridge, capstone, checks, cloud, concepts, models,
 def test_concepts_and_back_links():
     concepts.check()
     assert sorted(i for lab in concepts.LABS.values() for i in lab[2]) == list(range(1, 28))
-    new_in_track = {1, 2, 9, 16}
+    new_in_track = {1, 2, 15, 21}
     for i in range(1, 28):
         assert bool(concepts.BACK.get(i)) == (i not in new_in_track), i
     assert sum(len(v) for v in concepts.BACK.values()) == 42
-    box = concepts.back_box(5)
+    box = concepts.back_box(10)
     assert "From earlier tracks" in box and "colab.research.google.com" in box
     assert concepts.back_box(1) == ""           # nothing earlier: no box, no re-teaching
 

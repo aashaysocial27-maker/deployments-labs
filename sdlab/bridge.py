@@ -34,7 +34,7 @@ def from_rag(per_day: int = prices.TURNS_PER_DAY) -> list[dict]:
         {"question": "How many at once?", "answer": f"{in_flight(prices.PEAK_PER_SECOND, 4):.0f} replies being "
          "written at the peak (35 a second × about 4 s each)", "from": "Little's law"},
         {"question": "What would it cost as built?", "answer": f"{prices.cents(usd)} a turn on the mid model: about "
-         f"${prices.monthly(usd, per_day):,.0f} a month", "from": "LLM 12"},
+         f"${prices.monthly(usd, per_day):,.0f} a month", "from": "LLM 13"},
         {"question": "What can go wrong?", "answer": "rate limits, a provider that hangs, a slow first word, a "
          "noisy tenant, a surprise bill", "from": "this track"},
     ]
@@ -54,19 +54,19 @@ def asha_trace() -> list[dict]:
         {"stage": "edge + network", "what happens": "chat screen from the Mumbai edge; request to the least-busy "
          "gateway", "time": "50 ms", "SD": "14, 1", "earlier": ""},
         {"stage": "gateway", "what happens": "API key → tenant retail; budget checked; routed to the mid model",
-         "time": "20 ms", "SD": "16, 11, 5, 2", "earlier": "LLM 13, LLM 16, RAG 8"},
+         "time": "20 ms", "SD": "16, 11, 5, 2", "earlier": "LLM 11, LLM 1, RAG 15"},
         {"stage": "policy lookup", "what happens": "POL-12 v7 §3 found and filtered (active, customer-facing)",
-         "time": "150 ms", "SD": "12", "earlier": "RAG 10, RAG 8, RAG 11"},
+         "time": "150 ms", "SD": "12", "earlier": "RAG 14, RAG 15, RAG 16"},
         {"stage": "cache", "what happens": "personal question: never from the semantic cache; 3,000-token "
-         "instructions from the prefix cache", "time": "-", "SD": "17, 18", "earlier": "LLM 10, LLM 11"},
+         "instructions from the prefix cache", "time": "-", "SD": "17, 18", "earlier": "LLM 17, LLM 18"},
         {"stage": "survive failure", "what happens": "Provider A's breaker is open: straight to Provider B",
-         "time": "0 ms", "SD": "9, 15, 8, 7", "earlier": "LLM 16"},
+         "time": "0 ms", "SD": "9, 15, 8, 7", "earlier": "LLM 1"},
         {"stage": "queue + read prompt", "what happens": "B is 80% busy: 260 ms queue; 1,840 fresh tokens read",
-         "time": "380 ms", "SD": "21, 4", "earlier": "LLM 17"},
+         "time": "380 ms", "SD": "21, 4", "earlier": "LLM 16"},
         {"stage": "first words", "what happens": "streamed: 'Sorry about that, Asha...'", "time": "0.6 s",
-         "SD": "3, 4", "earlier": "LLM 2"},
+         "SD": "3, 4", "earlier": "LLM 14"},
         {"stage": "after the reply", "what happens": "dispute DR-4471 and the SMS queued; summary in tonight's batch",
-         "time": "-", "SD": "10, 27", "earlier": "RAG 13"},
+         "time": "-", "SD": "10, 27", "earlier": "RAG 17"},
         {"stage": "cost", "what happens": "0.84¢ (mid model, prefix cached)", "time": "", "SD": "13, 18",
-         "earlier": "LLM 12"},
+         "earlier": "LLM 13"},
     ]

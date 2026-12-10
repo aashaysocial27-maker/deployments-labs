@@ -1,5 +1,5 @@
-"""Step 9 · Production: harness engineering (Agents 35), LangGraph (13), the OpenAI Agents SDK (33), state and
-checkpoints (14), human in the loop (15) and checkpoint pruning (43).
+"""Step 9 · Production: harness engineering (Agents 38), LangGraph (39), the OpenAI Agents SDK (40), state and
+checkpoints (41), human in the loop (42) and checkpoint pruning (43).
 
 The graph runner here is ~80 lines of plain Python with the same ideas as LangGraph: nodes, edges, shared state,
 a checkpoint after every node, and an interrupt that waits for a person. LANGGRAPH_CODE and AGENTS_SDK_CODE show
@@ -18,7 +18,7 @@ import random
 
 from . import agent, world
 
-# ------------------------------------------------------------------ Agents 35 · harness engineering
+# ------------------------------------------------------------------ Agents 38 · harness engineering
 def harness_ablation() -> list[dict]:
     """Same task, same (offline) model: switch harness parts off one at a time and check the result in code."""
     cases = [("full harness", {}, {}),
@@ -116,7 +116,7 @@ def paired(a: int, b: int, tasks=None, noise: float = 0.03) -> dict:
             "by category (before → after)": {k: f"{v[0]} → {v[1]}" for k, v in per_cat.items()}}
 
 
-# ------------------------------------------------------------------ Agents 13 · a graph runner (LangGraph's ideas)
+# ------------------------------------------------------------------ Agents 39 · a graph runner (LangGraph's ideas)
 NODES = ["understand", "plan", "act", "approve", "notify", "reflect", "reply"]
 
 
@@ -270,7 +270,7 @@ def checkpoint_cost(checkpoints: int = 6, kb: int = 40, write_ms: float = 10, lo
             "rerun from the start (s)": rerun_s}
 
 
-# ------------------------------------------------------------------ Agents 15 · human in the loop
+# ------------------------------------------------------------------ Agents 42 · human in the loop
 def approval_demo(amount: int = 7_800, decision: bool = True) -> dict:
     """A ₹7,800 duplicate: the graph pauses before create_dispute, saves its state, and waits. Priya approves (or
     not) hours later, from any worker: the run resumes from the checkpoint."""
@@ -335,7 +335,7 @@ def nightly_delete(rows: int = 600_000, batch: int = 2_000, batch_s: float = 0.5
             "better": "partition the table by day and drop old partitions: instant, no table bloat"}
 
 
-# ------------------------------------------------------------------ Agents 13 / 33 · the frameworks
+# ------------------------------------------------------------------ Agents 39 / 33 · the frameworks
 GRAPH_VISITS = ["understand", "plan", "act", "act", "act", "act", "notify", "reflect", "reply"]
 
 LANGGRAPH_CODE = '''# The same graph in LangGraph (pip install langgraph). Not run here.
@@ -384,7 +384,7 @@ front = Agent(name="Front desk", instructions=FRONT_PROMPT, handoffs=[handoff(di
 
 result = await Runner.run(front, "PowerCo took my electricity bill twice ...", max_turns=12)
 # The SDK runs the loop and traces every model call, tool call and handoff (≈ 14 spans a run).
-# Surviving restarts and long pauses for people needs your own state store (Agents 14) or a durable runtime.'''
+# Surviving restarts and long pauses for people needs your own state store (Agents 41) or a durable runtime.'''
 
 FRAMEWORKS = [
     {"": "plain loop (Lab 4)", "you write": "the loop, state, retries, pauses", "good for": "learning; small agents",

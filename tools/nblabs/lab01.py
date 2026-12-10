@@ -1,4 +1,4 @@
-"""Lab 1 · Package: Docker (1), Docker Compose (2), environment configs (6), Ollama for local models (20)."""
+"""Lab 1 · Package: Docker (1), Docker Compose (2), environment configs (3), Ollama for local models (4)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "01_package"
@@ -66,7 +66,7 @@ print(package.cassette("hash-v12", store))
 print(package.cassette("hash-v13", store))
 # What: Look up version 13's. Why: not recorded, so the test must say so instead of calling the model silently.'''),
     md(f"""
-## Part C · Settings that differ only where they should {concept_tag(6)}
+## Part C · Settings that differ only where they should {concept_tag(3)}
 
 Dev, staging and prod use the same keys; values differ. A **schema** checks each environment's ranges; a **policy**
 compares them. On 25 November someone set prod's model timeout to 5 s while staging stayed at 10 s.
@@ -126,7 +126,7 @@ as code; with schema and policy checks, config incidents fell about 70 %. Secret
 never values, so the files can be reviewed and diffed safely.
 """),
     md(f"""
-## Part D · A model on a laptop {concept_tag(20)}
+## Part D · A model on a laptop {concept_tag(4)}
 
 Developers run an 8B model with **Ollama** to try prompts without a key or a bill. Will it fit? Weights at 4 bits
 plus the KV cache for an 8k-token conversation:

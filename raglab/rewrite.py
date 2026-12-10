@@ -1,4 +1,4 @@
-"""Step 4 · Rewrite the query: concepts 16 (query rewriting) and 17 (HyDE).
+"""Step 4 · Rewrite the query: concepts 11 (query rewriting) and 12 (HyDE).
 
     from raglab import rewrite
     rewrite.rewrite("and will I be told?", history=[asha_question, answer])        # offline rules
@@ -89,14 +89,14 @@ def rewrite(question: str, history: list[str] | None = None, model: str | None =
     return r.text.strip().split("\n")[0].strip('" '), f"{r.provider} · {r.model}"
 
 
-# ----------------------------------------------------------------------------- HyDE (concept 17)
+# ----------------------------------------------------------------------------- HyDE (concept 12)
 HYDE_SYSTEM = ("Write a short paragraph (2 sentences) that could appear in a bank's policy document and answers "
                "the question. Use the language a policy uses. It's fine to guess the details: it will only be used "
                "to search, never shown to a customer.")
 
 
 def hyde_offline(question: str) -> str:
-    """A pretend answer from the LLM track's 'memory': plausible, policy-sounding, possibly wrong (LLM 14).
+    """A pretend answer from the LLM track's 'memory': plausible, policy-sounding, possibly wrong (LLM 21).
     That's fine: it's only used to search."""
     low = question.lower()
     if any(k in low for keys, _ in sim.UNGROUNDED for k in keys):

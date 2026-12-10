@@ -1,4 +1,4 @@
-"""Lab 3 · Models: Airflow (25), MLflow (24), model versioning (22), model registry (23)."""
+"""Lab 3 · Models: Airflow (11), MLflow (12), model versioning (13), model registry (14)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "03_models"
@@ -22,7 +22,7 @@ have stopped v8.
     code('''from deplab import checks, models, world
 # What: Load the course helpers: checks, model tools and the bank's pretend world. Why: trained models need their own release process.'''),
     md(f"""
-## Part A · The nightly retrain {concept_tag(25)}
+## Part A · The nightly retrain {concept_tag(11)}
 
 An **Airflow** DAG runs when new labelled clicks arrive (a dataset trigger, not a clock). GPU tasks share a pool of 2
 slots. Each day is its own **partition**, so a backfill can run days in parallel.
@@ -37,7 +37,7 @@ print(models.SLA_1_DEC)   # What: Print the 1 December service promise. Why: wha
 112 GPU minutes a night, well inside the 600-minute budget. Backfilling 30 days takes **25 h** one at a time, **7 h**
 four at a time. The 1 December run registered its candidate at 01:58, 62 minutes inside its SLA.
 
-## Part B · Is the gain real? """ + concept_tag(24) + """
+## Part B · Is the gain real? """ + concept_tag(12) + """
 
 **MLflow** records every run: parameters, metrics, tags, artefacts. Meera trained v8 with 5 seeds on the same fixed
 evaluation set:
@@ -83,7 +83,7 @@ print("a 0.005 'gain':", real_gain(0.805, 0.004, 0.800, 0.004), models.real_gain
 v8's gain of 0.030 is **6 pooled sd**: real. A 0.005 gain is 0.9 sd: noise. So v8 really was more accurate. What
 nobody checked was its speed.
 
-## Part C · What a version changes """ + concept_tag(22) + """
+## Part C · What a version changes """ + concept_tag(13) + """
 
 A model version is more than a score: latency and cost go on the model card too.
 """),
@@ -101,7 +101,7 @@ v8 takes 140 ms per batch against v7's 45: **3.1×** slower and 3.1× the cost (
 shadow check** (the candidate scores live traffic, its results are discarded) with a 1.5× latency limit holds v8.
 v8.1 keeps most of the gain (0.805) at 1.2× and passes.
 
-## Part D · The registry and its aliases """ + concept_tag(23) + """
+## Part D · The registry and its aliases """ + concept_tag(14) + """
 
 Pods load whatever the `production` alias points at. Moving it needs four pieces of evidence; `previous` stays warm
 for rollback.

@@ -1,5 +1,5 @@
-"""Step 7 · Scale & spend: async job pipelines (SD 10), batch inference (SD 27), GPU vs API cost (SD 26) and cost
-optimization (SD 13).
+"""Step 7 · Scale & spend: async job pipelines (SD 24), batch inference (SD 25), GPU vs API cost (SD 26) and cost
+optimization (SD 27).
 
     from sdlab import spend
     spend.jobs(asynchronous=True)          # what Asha waits for, and how many disputes get opened
@@ -72,7 +72,7 @@ def gpu_vs_api(per_day: int = 1_000_000, input_tokens: int = 700, output_tokens:
     breakeven = own / per_msg_api / 30
     return {"API a month": round(api), "own GPUs a month": round(own), "cheaper": "own GPUs" if own < api else "API",
             "break-even (messages a day)": round(breakeven),
-            "but remember": "own GPUs need people, monitoring and a fallback (SD 15); the API scales to zero"}
+            "but remember": "own GPUs need people, monitoring and a fallback (SD 22); the API scales to zero"}
 
 
 def gpu_api_curve(volumes=(100_000, 250_000, 500_000, 1_000_000, 2_000_000), **kw) -> list[dict]:
@@ -85,17 +85,17 @@ def _avg(mix: dict, fresh: int, cached: int) -> float:
 
 
 def waterfall(cache_hit_share: float = 0.15, history_after: int = 150) -> list[dict]:
-    """Average cost of a chat turn, adding one lever at a time (SD 13). The decks: 1.65¢ down to 0.70¢."""
+    """Average cost of a chat turn, adding one lever at a time (SD 27). The decks: 1.65¢ down to 0.70¢."""
     full = prices.prompt_tokens()
     hist = prices.PROMPT["history"]
     steps = [
-        ("everything to the mid model, nothing cached", {"mid": 1.0}, full, 0, 0.0, "LLM 12"),
-        ("+ routing: small / mid / reasoning (SD 2)", prices.MIX, full, 0, 0.0, "LLM 16"),
-        ("+ prefix caching: 3,000 instruction tokens (SD 18)", prices.MIX, full - 3000, 3000, 0.0, "LLM 10"),
-        ("+ shorter prompts: old turns as a summary (SD 6)", prices.MIX, full - 3000 - hist + history_after, 3000,
-         0.0, "LLM 4"),
-        ("+ semantic cache for repeated questions (SD 17)", prices.MIX, full - 3000 - hist + history_after, 3000,
-         cache_hit_share, "RAG 4"),
+        ("everything to the mid model, nothing cached", {"mid": 1.0}, full, 0, 0.0, "LLM 13"),
+        ("+ routing: small / mid / reasoning (SD 5)", prices.MIX, full, 0, 0.0, "LLM 1"),
+        ("+ prefix caching: 3,000 instruction tokens (SD 9)", prices.MIX, full - 3000, 3000, 0.0, "LLM 17"),
+        ("+ shorter prompts: old turns as a summary (SD 8)", prices.MIX, full - 3000 - hist + history_after, 3000,
+         0.0, "LLM 12"),
+        ("+ semantic cache for repeated questions (SD 10)", prices.MIX, full - 3000 - hist + history_after, 3000,
+         cache_hit_share, "RAG 6"),
     ]
     rows, prev = [], None
     for name, mix, fresh, cached, hits, ref in steps:

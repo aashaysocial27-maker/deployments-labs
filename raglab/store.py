@@ -1,4 +1,4 @@
-"""Concepts 6 (vector databases), 7 (pgvector) and 8 (metadata filtering).
+"""Concepts 9 (vector databases), 10 (pgvector) and 15 (metadata filtering).
 
     from raglab import store
     db = store.VectorStore(chunks, model="toy meaning")          # embeds every chunk once
@@ -21,7 +21,7 @@ from . import embed as E
 from .chunk import Chunk
 from .index import HNSW, Flat
 
-# Only what a customer may be told: approved, current, customer-facing (concept 8).
+# Only what a customer may be told: approved, current, customer-facing (concept 15).
 CUSTOMER = {"status": "active", "audience": "customer"}
 
 
@@ -72,7 +72,7 @@ class VectorStore:
         return self.search(query, k=len(self.chunks), where=where, filter_mode="pre")
 
 
-# ----------------------------------------------------------------------------- pgvector (concept 7)
+# ----------------------------------------------------------------------------- pgvector (concept 10)
 PGVECTOR_SQL = """-- PostgreSQL with the pgvector extension: vectors live next to the rows they describe.
 CREATE EXTENSION IF NOT EXISTS vector;
 CREATE TABLE chunks (
@@ -81,8 +81,8 @@ CREATE TABLE chunks (
   status    text, audience text, product text, effective date,
   embedding vector(1536)              -- the embedding model's size
 );
-CREATE INDEX ON chunks USING hnsw (embedding vector_cosine_ops);   -- concept 15
-CREATE INDEX ON chunks (status, audience, product);                -- concept 8
+CREATE INDEX ON chunks USING hnsw (embedding vector_cosine_ops);   -- concept 8
+CREATE INDEX ON chunks (status, audience, product);                -- concept 15
 
 -- The question's vector is $1. <=> is cosine distance (1 - cosine similarity).
 SELECT id, body, 1 - (embedding <=> $1) AS similarity

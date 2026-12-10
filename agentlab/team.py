@@ -1,4 +1,4 @@
-"""Step 8 · Team up: research / writer split (Agents 25), orchestrator-worker (26), handoffs (27) and A2A (34).
+"""Step 8 · Team up: research / writer split (Agents 34), orchestrator-worker (35), handoffs (36) and A2A (37).
 
     from agentlab import team
     team.fact_sheet()                     # the researcher's output: every fact has a source
@@ -16,7 +16,7 @@ from llmlab import tokens
 
 from . import agent, world
 
-# ------------------------------------------------------------------ Agents 25 · research / writer split
+# ------------------------------------------------------------------ Agents 34 · research / writer split
 SOURCES = ("core_banking", "policy", "a2a", "memory", "web")
 
 
@@ -82,7 +82,7 @@ def split_value(tasks_per_day: int = 300_000, before: float = 0.045, after: floa
             "extra cost per better reply (¢)": round(extra_cents / (before - after), 1)}
 
 
-# ------------------------------------------------------------------ Agents 26 · orchestrator-worker
+# ------------------------------------------------------------------ Agents 35 · orchestrator-worker
 def supplier_payments(n: int = 40) -> list[dict]:
     """Sharma Traders' 40 November supplier payments; S-08 and S-17 are duplicates of the payment before them."""
     rows = []
@@ -156,7 +156,7 @@ def worth_it(n: int, workers: int = 4) -> dict:
     return {"items": n, "one agent (s)": one, f"{workers} workers (s)": many, "use workers?": many < one and n >= 10}
 
 
-# ------------------------------------------------------------------ Agents 27 · handoffs
+# ------------------------------------------------------------------ Agents 36 · handoffs
 HANDOFF_NOTE = {"intent": "dispute.duplicate", "biller": "PowerCo", "amount_paise": 120000, "date": "2026-12-02",
                 "channel": "SMS"}
 
@@ -211,7 +211,7 @@ HANDOFF_VS_ORCHESTRATION = [
 ]
 
 
-# ------------------------------------------------------------------ Agents 34 · A2A
+# ------------------------------------------------------------------ Agents 37 · A2A
 STATES = ["submitted", "working", "input-required", "completed", "failed"]
 
 
